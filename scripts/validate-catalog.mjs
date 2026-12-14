@@ -59,6 +59,12 @@ for (const book of published) {
       errors.push(`Missing book-to-samples link: ${book.slug}`);
     }
 
+    for (const sample of book.freePages || []) {
+      if (!page.includes(`href="../../free-coloring-pages/#${book.slug}-${sample.slug}"`)) {
+        errors.push(`Missing book-to-printable link: ${book.slug}/${sample.slug}`);
+      }
+    }
+
     if (!page.includes(`<h1>${title}<`) ||
         !page.includes(`>${collection}</p>`) ||
         !page.includes(`href="${book.amazonUrl}"`)) {
@@ -89,6 +95,7 @@ for (const book of published) {
             !existsSync(resolve(root, sample.file)) || !item ||
             !item.includes(`href="../${sample.file}" download=`) ||
             !item.includes(`src="../${sample.file}"`) ||
+            !item.includes(`width="${sample.width}" height="${sample.height}"`) ||
             !item.includes(`>${escapeHtml(sample.title)}</h3>`)) {
           errors.push(`Invalid or missing sample: ${book.slug}/${sample.slug}`);
         }

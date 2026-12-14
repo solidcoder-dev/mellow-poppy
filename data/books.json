@@ -20,6 +20,20 @@
         "file": "assets/images/better-together/reading-a-story.png",
         "width": 2550,
         "height": 2550
+      },
+      {
+        "slug": "picnic-in-the-park",
+        "title": "Picnic in the park",
+        "file": "assets/images/better-together/picnic-in-the-park.png",
+        "width": 2550,
+        "height": 2550
+      },
+      {
+        "slug": "planting-seeds",
+        "title": "Planting seeds",
+        "file": "assets/images/better-together/planting-seeds.png",
+        "width": 2550,
+        "height": 2550
       }
     ]
   }
