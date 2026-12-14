@@ -35,7 +35,7 @@ export function generateWebsite(catalog, localization, templates) {
       const book = catalog.find(b=>b.path===route);
       const root = "../".repeat((prefix(code)+route).split("/").filter(Boolean).length);
       const relative = r => root+prefix(code)+r || "./";
-      const rHome = relative(""), rFree = relative("free-coloring-pages/"), rAbout = relative("about/");
+      const rHome = relative("") + (code === fallback ? "?lang=" + fallback : ""), rFree = relative("free-coloring-pages/"), rAbout = relative("about/");
       const common = {...messages,language:code,root,assets:root+"assets/","routes.home":rHome,"routes.free":rFree,"routes.about":rAbout,"active.books":route===""?' aria-current="page"':book?' aria-current="true"':"","active.free":route==="free-coloring-pages/"?' aria-current="page"':"","active.about":route==="about/"?' aria-current="page"':""};
       const make = (name,values={}) => render(templates[name],{...common,...values});
       const canonical = url(code,route);
@@ -68,7 +68,10 @@ export function generateWebsite(catalog, localization, templates) {
         schema={"@context":"https://schema.org",...page,"@type":"AboutPage",name:t("about.heading"),description,mainEntity:{"@id":organization["@id"]}};
       }
       const alternates=alternatives(route).map(([lang,href])=>'  <link rel="alternate" hreflang="'+escape(lang)+'" href="'+escape(href)+'">').join("\n");
-      const html=make("layout",{content,schema:JSON.stringify(schema).replaceAll("<","\\u003c"),alternates,"meta.title":title,"meta.description":description,"meta.image":image,"meta.imageAlt":imageAlt,"meta.canonical":canonical});
+      const detect=code===fallback && route==="";
+      const languageAttributes=detect?' data-detect-language="true" data-language-base="'+escape(new URL(baseUrl).pathname)+'" data-languages="'+escape(languages.map(l=>l.code).join(","))+'" data-default-language="'+escape(fallback)+'"':"";
+      const languageScript=detect?'  <script type="module" src="'+escape(root+'assets/js/language.mjs')+'"></script>':"";
+      const html=make("layout",{content,languageAttributes,languageScript,schema:JSON.stringify(schema).replaceAll("<","\\u003c"),alternates,"meta.title":title,"meta.description":description,"meta.image":image,"meta.imageAlt":imageAlt,"meta.canonical":canonical});
       if (/\{\{\{?[\w.-]+\}\}\}?/.test(html)) throw Error("Unresolved template: "+canonical);
       put(prefix(code)+route+"index.html",html);
     }

@@ -13,6 +13,9 @@ if (previewDialog && typeof previewDialog.showModal === "function") {
 function initializeCollectionFilters(catalog) {
   const books = [...catalog.querySelectorAll("[data-collection]")];
   const collections = [...new Set(books.map(book => book.dataset.collection))];
+  const messages = catalog.dataset;
+  const allLabel = messages.filterAll || "All books";
+  const countLabel = count => (count === 1 ? messages.filterOne || "{count} book shown" : messages.filterOther || "{count} books shown").replace("{count}", String(count));
 
   if (books.length < 5 || collections.length < 2) {
     return;
@@ -21,10 +24,10 @@ function initializeCollectionFilters(catalog) {
   const filters = document.createElement("div");
   filters.className = "filters";
   filters.setAttribute("role", "group");
-  filters.setAttribute("aria-label", "Filter books by collection");
+  filters.setAttribute("aria-label", messages.filterLabel || "Filter books by collection");
 
-  for (const collection of ["All books", ...collections]) {
-    const button = createFilterButton(collection);
+  for (const collection of [null, ...collections]) {
+    const button = createFilterButton(collection ?? allLabel, collection === null);
     button.addEventListener("click", () => selectCollection(collection, button));
     filters.append(button);
   }
@@ -33,7 +36,7 @@ function initializeCollectionFilters(catalog) {
   status.className = "catalog-status";
   status.setAttribute("role", "status");
   status.setAttribute("aria-live", "polite");
-  status.textContent = `${books.length} books shown`;
+  status.textContent = countLabel(books.length);
 
   catalog.before(filters, status);
 
@@ -43,19 +46,19 @@ function initializeCollectionFilters(catalog) {
     }
 
     for (const book of books) {
-      book.hidden = collection !== "All books" && book.dataset.collection !== collection;
+      book.hidden = collection !== null && book.dataset.collection !== collection;
     }
 
     const visibleCount = books.filter(book => !book.hidden).length;
-    status.textContent = `${visibleCount} ${visibleCount === 1 ? "book" : "books"} shown`;
+    status.textContent = countLabel(visibleCount);
   }
 }
 
-function createFilterButton(collection) {
+function createFilterButton(collection, selected) {
   const button = document.createElement("button");
   button.type = "button";
   button.textContent = collection;
-  button.setAttribute("aria-pressed", String(collection === "All books"));
+  button.setAttribute("aria-pressed", String(selected));
   return button;
 }
 
