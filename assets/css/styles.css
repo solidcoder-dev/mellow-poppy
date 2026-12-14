@@ -12,6 +12,8 @@
   --color-simple: #e0e2f2;
   --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-heading: var(--font-body);
+  --radius-control: 0.75rem;
+  --radius-artwork: 1rem;
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
@@ -199,7 +201,7 @@ button:focus-visible {
   min-height: 48px;
   margin-top: var(--space-3);
   padding: 0.625rem 1.25rem;
-  border-radius: 0.25rem;
+  border-radius: var(--radius-control);
   background: var(--color-ink);
   color: white;
   font-weight: 600;
@@ -292,12 +294,14 @@ button:focus-visible {
 
 .book-link {
   display: block;
+  border-radius: var(--radius-artwork);
   color: var(--color-body);
   text-decoration: none;
 }
 
 .book-link img {
   width: 100%;
+  border-radius: var(--radius-artwork);
   aspect-ratio: 1;
   object-fit: contain;
 }
@@ -351,6 +355,7 @@ button:focus-visible {
 
 .free-page img {
   width: 100%;
+  border-radius: var(--radius-artwork);
   aspect-ratio: 1;
   object-fit: contain;
 }
@@ -393,6 +398,7 @@ button:focus-visible {
   grid-area: cover;
   width: 100%;
   max-width: 30rem;
+  border-radius: var(--radius-artwork);
 }
 
 .detail-copy {
@@ -434,6 +440,7 @@ button:focus-visible {
 
 .gallery img {
   width: 100%;
+  border-radius: var(--radius-artwork);
   aspect-ratio: 1;
   background: white;
   object-fit: contain;
@@ -447,6 +454,7 @@ button:focus-visible {
 
 .gallery-preview {
   display: block;
+  border-radius: var(--radius-artwork);
 }
 
 .gallery-preview:hover,
@@ -460,6 +468,7 @@ button:focus-visible {
   max-height: calc(100% - 2rem);
   padding: var(--space-2);
   border: 0;
+  border-radius: var(--radius-artwork);
   background: var(--color-paper);
   color: var(--color-body);
   overflow: auto;
@@ -485,6 +494,7 @@ button:focus-visible {
   min-height: 44px;
   padding: var(--space-1);
   border: 0;
+  border-radius: var(--radius-control);
   background: none;
   color: var(--color-ink);
   font: inherit;
