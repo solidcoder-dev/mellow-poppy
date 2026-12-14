@@ -47,3 +47,12 @@ For GitHub Pages, configure the `main` branch and `/ (root)` as the publishing s
 Editorial layout, generous whitespace, warm neutral typography, and pastel accents per collection. No decorative borders, cards or dividers. Essential content is present in HTML without JavaScript.
 
 All artwork and brand assets are reserved by Mellow Poppy. Only designated samples may be printed for personal use.
+
+## Search visibility
+
+- Add the URL-prefix property `https://solidcoder-dev.github.io/mellow-poppy/` in [Google Search Console](https://search.google.com/search-console/). Verify ownership using Google's supplied HTML file or meta tag; do not use a fabricated verification token.
+- Submit `https://solidcoder-dev.github.io/mellow-poppy/sitemap.xml` and inspect the homepage, book page and printable page. Indexing and ranking are not guaranteed.
+- GitHub project Pages serves this site under `/mellow-poppy/`. Search engines only consult robots.txt at the origin root, so the repository's robots.txt is not authoritative for this hosting layout. It becomes authoritative if a dedicated domain points to the site. Until then submit the sitemap directly in Search Console; do not alter another repository's root robots.txt without checking its owner and directives.
+- Keep canonical URLs, sitemap and social metadata aligned if a dedicated domain is connected.
+- Use original approved illustrations for Pinterest posts, linking to the relevant book or free printable page. Do not publish full book interiors.
+

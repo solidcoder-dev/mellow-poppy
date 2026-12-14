@@ -177,6 +177,19 @@ button:focus-visible {
   margin-inline: auto;
 }
 
+.hero .hero-tagline {
+  margin-top: 0;
+  color: var(--color-body);
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.catalog-heading {
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+}
+
 .hero + .section {
   margin-top: var(--space-3);
 }
@@ -386,8 +399,15 @@ button:focus-visible {
   margin-top: var(--space-1);
 }
 
-.detail-intro > p:not(.collection) {
+.book-subtitle {
+  display: block;
   margin-top: var(--space-2);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: normal;
 }
 
 .facts {

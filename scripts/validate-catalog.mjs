@@ -44,7 +44,7 @@ for (const book of published) {
   } else {
     const page = read(pagePath);
 
-    if (!page.includes(`<h1>${title}</h1>`) ||
+    if (!page.includes(`<h1>${title}<`) ||
         !page.includes(`>${collection}</p>`) ||
         !page.includes(`href="${book.amazonUrl}"`)) {
       errors.push(`Book page metadata mismatch: ${book.slug}`);
