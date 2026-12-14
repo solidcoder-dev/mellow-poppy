@@ -393,6 +393,61 @@ button:focus-visible {
   font-size: 0.875rem;
 }
 
+.gallery-preview {
+  display: block;
+}
+
+.gallery-preview:hover,
+.gallery-preview:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.preview-dialog {
+  width: min(calc(100% - 2rem), 48rem);
+  max-height: calc(100% - 2rem);
+  padding: var(--space-2);
+  border: 0;
+  background: var(--color-paper);
+  color: var(--color-body);
+  overflow: auto;
+}
+
+.preview-dialog::backdrop {
+  background: rgb(36 29 24 / 75%);
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.preview-header h2 {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.preview-close {
+  min-height: 44px;
+  padding: var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.preview-dialog img {
+  width: auto;
+  max-height: 70vh;
+  max-height: 70dvh;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
 .site-footer {
   padding-block: var(--space-3) var(--space-4);
 }

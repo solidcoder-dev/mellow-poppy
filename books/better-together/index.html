@@ -51,21 +51,38 @@
       <h2>Inside the book</h2>
       <div class="gallery">
         <figure>
-          <img src="../../assets/images/better-together/reading-a-story.png" alt="Three cat siblings sharing a book, black and white coloring illustration" width="2550" height="2550" loading="lazy">
+          <a class="gallery-preview" href="../../assets/images/better-together/reading-a-story.png" data-preview aria-label="View larger image: Reading a story (free printable)">
+            <img src="../../assets/images/better-together/reading-a-story.png" alt="Three cat siblings sharing a book, black and white coloring illustration" width="2550" height="2550" loading="lazy">
+          </a>
           <figcaption>Reading a story (free printable)</figcaption>
         </figure>
         <figure>
-          <img src="../../assets/images/better-together/picnic-in-the-park.png" alt="Three cat siblings enjoying a picnic, black and white coloring illustration" width="2550" height="2550" loading="lazy">
+          <a class="gallery-preview" href="../../assets/images/better-together/picnic-in-the-park.png" data-preview aria-label="View larger image: Picnic in the park">
+            <img src="../../assets/images/better-together/picnic-in-the-park.png" alt="Three cat siblings enjoying a picnic, black and white coloring illustration" width="2550" height="2550" loading="lazy">
+          </a>
           <figcaption>Picnic in the park</figcaption>
         </figure>
         <figure>
-          <img src="../../assets/images/better-together/planting-seeds.png" alt="Cat siblings planting seeds, black and white coloring illustration" width="2550" height="2550" loading="lazy">
+          <a class="gallery-preview" href="../../assets/images/better-together/planting-seeds.png" data-preview aria-label="View larger image: Planting seeds">
+            <img src="../../assets/images/better-together/planting-seeds.png" alt="Cat siblings planting seeds, black and white coloring illustration" width="2550" height="2550" loading="lazy">
+          </a>
           <figcaption>Planting seeds</figcaption>
         </figure>
       </div>
       <a class="text-link" href="../../free-coloring-pages/">Try the free printable page</a>
     </section>
   </main>
+
+  <dialog class="preview-dialog" aria-labelledby="preview-title" data-preview-dialog>
+    <div class="preview-header">
+      <h2 id="preview-title" data-preview-title>Illustration preview</h2>
+      <form method="dialog">
+        <button class="preview-close" type="submit" autofocus>Close</button>
+      </form>
+    </div>
+    <img alt="" data-preview-image>
+  </dialog>
+
   <footer class="shell site-footer">
     <a class="brand" href="../../">mellow poppy</a>
     <p>Color your happy place.</p>

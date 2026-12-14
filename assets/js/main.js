@@ -4,6 +4,12 @@ if (catalog) {
   initializeCollectionFilters(catalog);
 }
 
+const previewDialog = document.querySelector("[data-preview-dialog]");
+
+if (previewDialog && typeof previewDialog.showModal === "function") {
+  initializeIllustrationPreview(previewDialog);
+}
+
 function initializeCollectionFilters(catalog) {
   const books = [...catalog.querySelectorAll("[data-collection]")];
   const collections = [...new Set(books.map(book => book.dataset.collection))];
@@ -42,4 +48,37 @@ function createFilterButton(collection) {
   button.textContent = collection;
   button.setAttribute("aria-pressed", String(collection === "All books"));
   return button;
+}
+
+function initializeIllustrationPreview(dialog) {
+  const title = dialog.querySelector("[data-preview-title]");
+  const image = dialog.querySelector("[data-preview-image]");
+  let opener = null;
+
+  for (const link of document.querySelectorAll("[data-preview]")) {
+    link.addEventListener("click", event => {
+      if (event.defaultPrevented || event.button !== 0 ||
+          event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+        return;
+      }
+
+      const thumbnail = link.querySelector("img");
+      const caption = link.closest("figure").querySelector("figcaption");
+
+      title.textContent = caption.textContent;
+      image.src = link.href;
+      image.alt = thumbnail.alt;
+      opener = link;
+
+      dialog.showModal();
+      event.preventDefault();
+    });
+  }
+
+  dialog.addEventListener("close", () => {
+    image.removeAttribute("src");
+    image.alt = "";
+    opener?.focus();
+    opener = null;
+  });
 }
