@@ -418,12 +418,76 @@ button:focus-visible {
   margin-top: var(--space-3);
 }
 
-.about p {
-  margin-top: var(--space-2);
+.about-intro,
+.about,
+.about-approach,
+.about-next {
+  text-align: center;
 }
 
 .about {
-  max-width: 46rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: var(--space-4);
+}
+
+.about-story h2 {
+  color: var(--color-ink);
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+}
+
+.about-story p {
+  margin: var(--space-2) auto 0;
+}
+
+.about-artwork {
+  width: 100%;
+  max-width: 24rem;
+  margin: 0;
+}
+
+.about-artwork img {
+  width: 100%;
+  border-radius: var(--radius-artwork);
+}
+
+.about-artwork figcaption {
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.about-artwork .title-link {
+  text-decoration: underline;
+}
+
+.about-values {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.about-values > div {
+  flex: 1 1 14rem;
+  min-width: 0;
+  max-width: 18rem;
+}
+
+.about-values h3 {
+  color: var(--color-ink);
+  font-size: 1.125rem;
+}
+
+.about-values p {
+  margin: var(--space-1) auto 0;
+}
+
+.about-next .book-actions {
+  justify-content: center;
 }
 
 .detail {
@@ -582,6 +646,25 @@ button:focus-visible {
 }
 
 @media (min-width: 46rem) {
+  .about {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: stretch;
+    text-align: left;
+  }
+
+  .about-story p {
+    margin-inline: 0;
+  }
+
+  .about-artwork {
+    justify-self: center;
+    text-align: center;
+  }
+
+  .about-values > div {
+    text-align: left;
+  }
+
   .catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) {
     flex-basis: 48rem;
     max-width: 48rem;
