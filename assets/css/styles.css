@@ -169,8 +169,12 @@ button:focus-visible {
 }
 
 .hero {
-  max-width: 46rem;
-  padding-block: var(--space-3) var(--space-2);
+  padding-block: var(--space-2);
+  text-align: center;
+}
+
+.hero p {
+  margin-inline: auto;
 }
 
 .hero + .section {
@@ -180,7 +184,7 @@ button:focus-visible {
 .hero p,
 .page-intro p {
   margin-top: var(--space-2);
-  font-size: 1.125rem;
+  font-size: 1rem;
 }
 
 .action {
@@ -270,6 +274,18 @@ button:focus-visible {
 
 .catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) {
   grid-column: 1 / -1;
+  max-width: none;
+}
+
+.catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-link {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-copy {
+  margin-top: 0;
 }
 
 .book-link {
@@ -292,6 +308,18 @@ button:focus-visible {
 .book-copy p + p,
 .book-copy h3 + p {
   margin-top: var(--space-1);
+}
+
+.book-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--space-1);
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .book-link:hover h3,
@@ -454,6 +482,12 @@ button:focus-visible {
 
 /* 5. Responsive adjustments */
 
+@media (max-width: 22rem) {
+  .catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-link {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (min-width: 38rem) {
   .site-header {
     flex-direction: row;
@@ -466,19 +500,17 @@ button:focus-visible {
 }
 
 @media (min-width: 46rem) {
-  .catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) {
-    max-width: 48rem;
+  .hero {
+    padding-block: var(--space-3);
   }
 
   .catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-link {
-    display: grid;
-    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--space-4);
   }
 
-  .catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-copy {
-    margin-top: 0;
+  .catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-link img {
+    max-width: 23rem;
   }
 
   .sample {
@@ -494,6 +526,10 @@ button:focus-visible {
   .sample > div {
     grid-column: 2;
     grid-row: 1;
+  }
+
+  .home-sample img {
+    max-width: 18rem;
   }
 
   .detail {
