@@ -55,6 +55,9 @@ export async function validateWebsite(catalog = null, localization = null) {
     const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0] || "";
     const privacyLink = footer.match(/href="([^"]*privacy\/)"/)?.[1];
     ensure(privacyLink && new URL(privacyLink,canonical).href===url(code,"privacy/"),"Missing localized privacy link: "+path);
+    ensure(footer.includes('data-cookie-preferences')&&footer.includes('privacy/#cookie-preferences"'),"Missing cookie preferences: "+path);
+    ensure(html.includes('data-cookie-notice')&&html.includes('data-consent-choice="accepted"')&&html.includes('data-consent-choice="rejected"'),"Missing consent notice: "+path);
+    ensure(html.includes('js/privacy.mjs?v=1'),"Missing shared consent module: "+path);
     const nav = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
     const selector = nav.match(/<details class="language-selector"[\s\S]*?<\/details>/)?.[0] || "";
     const choices = [...selector.matchAll(/<a href="([^"]+)" lang="([^"]+)" data-language-choice="([^"]+)"([^>]*)>/g)];

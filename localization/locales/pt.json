@@ -76,5 +76,17 @@
   "privacy.rightsText": "A legislação aplicável de proteção de dados prevê direitos de acesso, retificação, apagamento, limitação, portabilidade e oposição, conforme aplicável. Pode retirar o consentimento a qualquer momento e apresentar uma reclamação à autoridade de controlo competente, incluindo a Agência Espanhola de Proteção de Dados (AEPD).",
   "privacy.githubLink": "Política de privacidade do GitHub",
   "privacy.googleLink": "Política de privacidade da Google",
-  "privacy.authorityLink": "Agência Espanhola de Proteção de Dados"
+  "privacy.authorityLink": "Agência Espanhola de Proteção de Dados",
+  "consent.preferences": "Preferências de cookies",
+  "consent.heading": "Cookies analíticos",
+  "consent.notice": "Se estiver ativo, o Google Analytics ajuda-nos a conhecer as visitas e os downloads. A análise é opcional. Rejeitar não limita o acesso. Pode alterar a sua escolha a qualquer momento.",
+  "consent.reject": "Rejeitar",
+  "consent.accept": "Aceitar",
+  "consent.current": "Preferência atual",
+  "consent.accepted": "Aceites",
+  "consent.rejected": "Rejeitados",
+  "consent.unset": "Sem escolha",
+  "consent.storageHeading": "Conservação da sua escolha",
+  "consent.storageText": "Guardamos a sua preferência de análise localmente durante 12 meses (365 dias), ou até que a apague. Uma alteração da finalidade ou da versão da política exige uma nova escolha.",
+  "consent.change": "Alterar as suas preferências"
 }

@@ -76,5 +76,17 @@
   "privacy.rightsText": "Applicable data protection law gives you rights of access, rectification, erasure, restriction, portability and objection, as applicable. You may withdraw consent at any time and complain to the competent supervisory authority, including the Spanish Data Protection Agency (AEPD).",
   "privacy.githubLink": "GitHub privacy statement",
   "privacy.googleLink": "Google privacy policy",
-  "privacy.authorityLink": "Spanish Data Protection Agency"
+  "privacy.authorityLink": "Spanish Data Protection Agency",
+  "consent.preferences": "Cookie preferences",
+  "consent.heading": "Analytics cookies",
+  "consent.notice": "If enabled, Google Analytics helps us understand visits and downloads. Analytics is optional. Rejecting does not limit access. You can change your choice at any time.",
+  "consent.reject": "Reject",
+  "consent.accept": "Accept",
+  "consent.current": "Current preference",
+  "consent.accepted": "Accepted",
+  "consent.rejected": "Rejected",
+  "consent.unset": "No choice yet",
+  "consent.storageHeading": "Remembering your choice",
+  "consent.storageText": "We store your analytics preference locally for 12 months (365 days), or until you clear it. A change to the purpose or policy version requires a new choice.",
+  "consent.change": "Change your preferences"
 }

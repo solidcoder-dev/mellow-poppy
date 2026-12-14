@@ -76,5 +76,17 @@
   "privacy.rightsText": "La réglementation applicable prévoit des droits d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition, selon le cas. Vous pouvez retirer votre consentement à tout moment et déposer une réclamation auprès de l’autorité de contrôle compétente, dont l’Agence espagnole de protection des données (AEPD).",
   "privacy.githubLink": "Politique de confidentialité de GitHub",
   "privacy.googleLink": "Politique de confidentialité de Google",
-  "privacy.authorityLink": "Agence espagnole de protection des données"
+  "privacy.authorityLink": "Agence espagnole de protection des données",
+  "consent.preferences": "Préférences de cookies",
+  "consent.heading": "Cookies analytiques",
+  "consent.notice": "Lorsqu’il est activé, Google Analytics nous aide à comprendre les visites et les téléchargements. La mesure d’audience est facultative. Refuser ne limite pas l’accès. Vous pouvez modifier votre choix à tout moment.",
+  "consent.reject": "Refuser",
+  "consent.accept": "Accepter",
+  "consent.current": "Préférence actuelle",
+  "consent.accepted": "Acceptés",
+  "consent.rejected": "Refusés",
+  "consent.unset": "Aucun choix",
+  "consent.storageHeading": "Conservation de votre choix",
+  "consent.storageText": "Nous conservons votre préférence de mesure d’audience localement pendant 12 mois (365 jours), ou jusqu’à son effacement. Un changement de finalité ou de version de la politique exige un nouveau choix.",
+  "consent.change": "Modifier vos préférences"
 }

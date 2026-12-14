@@ -814,3 +814,27 @@ button:focus-visible {
 .privacy-copy p { margin-top: var(--space-1); overflow-wrap: anywhere; }
 .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-2); font-size: .875rem; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Optional analytics consent */
+.cookie-notice {
+  position: fixed;
+  z-index: 30;
+  inset-inline: var(--gutter);
+  bottom: var(--space-2);
+  bottom: max(var(--space-2), env(safe-area-inset-bottom));
+  max-width: 29rem;
+  max-height: 85vh;
+  overflow: auto;
+  margin-inline: auto;
+  padding: var(--space-3);
+  background: var(--color-paper);
+  border: 1px solid #eee7e0;
+  border-radius: var(--radius-control);
+  font-size: .875rem;
+}
+.cookie-notice h2 { font-size: 1.1rem; color: var(--color-ink); }
+.cookie-notice p { margin-top: var(--space-1); }
+.cookie-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1); margin-top: var(--space-2); }
+.cookie-actions .action { width: 100%; font-family: inherit; cursor: pointer; border: 0; justify-content: center; white-space: normal; }
+.cookie-policy-link { display: inline-flex; min-height: 44px; align-items: center; }
+.cookie-current { color: var(--color-muted); }

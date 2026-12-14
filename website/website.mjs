@@ -88,7 +88,8 @@ export function generateWebsite(catalog, localization, templates, privacy) {
           "choice.current":l.code===code?' aria-current="true"':""
         })).join("\n")
       });
-      const html=make("layout",{content,languageAttributes,languageScript,languageSelector,schema:JSON.stringify(schema).replaceAll("<","\\u003c"),alternates,"meta.title":title,"meta.description":description,"meta.image":image,"meta.imageAlt":imageAlt,"meta.canonical":canonical});
+      const consentNotice=make("consent",{"consent.enabled":String(Boolean(privacy?.analytics?.enabled)),"consent.version":privacy?.consent?.version??1,"consent.days":privacy?.consent?.days??365});
+      const html=make("layout",{content,consentNotice,languageAttributes,languageScript,languageSelector,schema:JSON.stringify(schema).replaceAll("<","\\u003c"),alternates,"meta.title":title,"meta.description":description,"meta.image":image,"meta.imageAlt":imageAlt,"meta.canonical":canonical});
       if (/\{\{\{?[\w.-]+\}\}\}?/.test(html)) throw Error("Unresolved template: "+canonical);
       put(prefix(code)+route+"index.html",html);
     }

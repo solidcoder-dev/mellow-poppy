@@ -1,0 +1,10 @@
+  <aside class="cookie-notice" data-cookie-notice data-enabled="{{consent.enabled}}" data-version="{{consent.version}}" data-days="{{consent.days}}" aria-labelledby="cookie-notice-heading" hidden>
+    <h2 id="cookie-notice-heading">{{consent.heading}}</h2>
+    <p>{{consent.notice}}</p>
+    <p class="cookie-current" data-cookie-current hidden>{{consent.current}}: <span data-cookie-status data-accepted="{{consent.accepted}}" data-rejected="{{consent.rejected}}" data-unset="{{consent.unset}}"></span></p>
+    <div class="cookie-actions">
+      <button class="action" type="button" data-consent-choice="rejected">{{consent.reject}}</button>
+      <button class="action" type="button" data-consent-choice="accepted">{{consent.accept}}</button>
+    </div>
+    <a class="cookie-policy-link" href="{{routes.privacy}}">{{privacy.heading}}</a>
+  </aside>

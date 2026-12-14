@@ -76,5 +76,17 @@
   "privacy.rightsText": "Das geltende Datenschutzrecht gewährt je nach Fall Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Sie können Ihre Einwilligung jederzeit widerrufen und sich bei der zuständigen Aufsichtsbehörde beschweren, darunter der spanischen Datenschutzbehörde (AEPD).",
   "privacy.githubLink": "Datenschutzerklärung von GitHub",
   "privacy.googleLink": "Datenschutzerklärung von Google",
-  "privacy.authorityLink": "Spanische Datenschutzbehörde"
+  "privacy.authorityLink": "Spanische Datenschutzbehörde",
+  "consent.preferences": "Cookie-Einstellungen",
+  "consent.heading": "Analyse-Cookies",
+  "consent.notice": "Wenn Google Analytics aktiviert ist, hilft es uns, Besuche und Downloads zu verstehen. Die Analyse ist optional. Eine Ablehnung schränkt den Zugang nicht ein. Sie können Ihre Auswahl jederzeit ändern.",
+  "consent.reject": "Ablehnen",
+  "consent.accept": "Akzeptieren",
+  "consent.current": "Aktuelle Auswahl",
+  "consent.accepted": "Akzeptiert",
+  "consent.rejected": "Abgelehnt",
+  "consent.unset": "Keine Auswahl",
+  "consent.storageHeading": "Speicherung Ihrer Auswahl",
+  "consent.storageText": "Wir speichern Ihre Analyse-Einstellung lokal für 12 Monate (365 Tage), oder bis Sie sie löschen. Bei einer Änderung des Zwecks oder der Richtlinienversion ist eine neue Auswahl erforderlich.",
+  "consent.change": "Einstellungen ändern"
 }
