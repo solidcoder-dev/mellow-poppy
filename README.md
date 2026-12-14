@@ -2,46 +2,61 @@
 
 Color your happy place.
 
-Official editorial website for Mellow Poppy coloring books. A lightweight, accessible, search-friendly static site built with HTML, CSS and vanilla JavaScript.
+Official editorial website for Mellow Poppy coloring books. Static HTML, CSS and vanilla JavaScript; Node.js is used only to generate and validate the localized pages. No application dependencies.
 
 ## Run locally
 
-No build or dependencies required. From the repository root:
+Use Node.js 24 LTS from the repository root:
 
 ```sh
-python3 -m http.server 8000
+node scripts/build.mjs
+node --test scripts/language.test.mjs
+python3 -m http.server 8000 --directory dist
 ```
 
-Open <http://localhost:8000>.
+Open <http://localhost:8000>. Each localized page works without JavaScript. Browser language negotiation is enabled at the production entry path `/mellow-poppy/`; to exercise that behavior locally, serve `dist` under that path.
 
-## Structure
+## Architecture
 
-- `index.html` — book catalog only.
-- `books/<slug>/index.html` — individual book pages.
-- `free-coloring-pages/` — printable samples grouped by book slug.
-- `about/` — brand information and tagline.
-- `assets/` — shared CSS, optional JavaScript and optimized images.
-- `data/books.json` — catalog metadata.
-- `sitemap.xml`, `robots.txt` — search engine discovery.
+Three functional contexts with one-way dependencies:
+
+- **Catalog**: `catalog/catalog.mjs` exposes `loadCatalog()` and reads the single source of product data, `data/books.json`. Published books and approved samples retain their original slugs, titles, collection names, edition language and purchase links.
+- **Localization**: `localization/languages.json` declares the supported and default languages; `localization/locales/<code>.json` contains all interface and product copy, including SEO and accessible labels. `loadLanguages()` rejects incomplete locales.
+- **Website**: `website/templates/` contains shared page and fragment templates; `website/website.mjs` exposes `generateWebsite(catalog, localization, templates)`, producing static pages, canonical URLs, alternates, structured data and sitemap. It consumes data and messages without importing either context. `assets/` contains shared artwork, CSS and browser adapters.
+- **Infrastructure**: `scripts/build.mjs` coordinates those operations, writes only to `dist/`, copies public assets and runs `validateWebsite()` from `scripts/validate.mjs`. GitHub Actions publishes only a successful build. Do not edit or commit `dist/`.
+
+Dependency direction: Build → Catalog + Localization + Website → generated files → Validate → Deploy. No context depends on GitHub Actions.
+
+Template syntax: `{{key}}` inserts escaped text; `{{{key}}}` is reserved for trusted HTML fragments and generated JSON-LD. Never insert unescaped locale or catalog values into raw fragments.
+
+## Languages
+
+English retains its existing public URLs. Spanish, Portuguese, French and German use `/es/`, `/pt/`, `/fr/`, `/de/`. The URL segments and anchors for each book stay stable across translations.
+
+`assets/js/language.mjs` resolves the browser's ordered language preferences at the generic homepage only. Explicit `?lang=en` keeps English, and explicit supported query values take precedence. Regional variants use their primary language; unsupported languages fall back to English. Deep links and explicitly localized routes are not redirected. Campaign parameters and anchors are preserved. No cookies or local storage are used. A future language selector can reuse the same contract.
+
+To add a language, register its code in `localization/languages.json`, add a complete locale with the same keys as English, and build. No page-template changes are required.
 
 ## Publish a book
 
 1. Select approved covers, public samples and publication metadata from Studio in Google Drive.
 2. Copy optimized assets into `assets/images/<slug>/`; never publish full book interiors or internal production files.
-3. Add the published book to `data/books.json`, the homepage catalog and its own static HTML page. Use `freePages: []` for books without public printables. For each approved sample, add its slug, title, repository-relative file path, width and height; create the matching group and entries in `free-coloring-pages/index.html`. Each group links to its book and the same Amazon URL as the book detail. Each book with samples links to `free-coloring-pages/#<book-slug>`. Keep visible content, metadata and sitemap consistent.
-4. Check local links, mobile layout and image accessibility. Run the catalog validation below. Commit changes using Angular Commit Convention.
+3. Add the published book to `data/books.json`, including its original title, collection, edition language, slug, path, cover and Amazon URL. Use `freePages: []` if there are no approved samples. Each sample has a stable slug, title, file, width and height.
+4. Add the corresponding `products.<slug>.*` and `samples.<slug>.<sample-slug>.*` messages in every locale. Product titles and collection names in the catalog are not translated. Keep translated facts accurate to the actual edition.
+5. Run the build and language tests; check local responsive layouts and commit using Angular Commit Convention. The generator creates each book detail and the catalog/free-page entries automatically.
 
-## Validate the catalog
+## Deployment and migration
 
-Run `node scripts/validate-catalog.mjs` before publishing a new book (Node.js is optional for local validation; the website itself needs no dependencies or build).
+Target: <https://solidcoder-dev.github.io/mellow-poppy/>.
 
-The check compares published catalog entries against the homepage, individual pages, cover files, sample groups, downloads, reciprocal links, Amazon destinations and sitemap. Collection filters appear only when at least five books and two collections are available.
+The original root HTML files, sitemap and legacy validator are retained as a fallback snapshot during migration. The existing branch-based site remains unchanged until the first validated GitHub Actions deployment. Do not edit legacy pages as the source of the generated site.
 
-## Deployment
+1. Check the **Build and deploy Pages** workflow in Actions. The build runs on pushes to main and pull requests; deployment is skipped if the repository is still configured for branch publishing.
+2. After a successful build, set **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+3. Run **Build and deploy Pages** manually from main. The workflow uploads only `dist/` and deploys after validation.
+4. Verify all five locales and existing English URLs on the public site before removing the legacy snapshot in a separate cleanup.
 
-Target: `https://solidcoder-dev.github.io/mellow-poppy/`.
-
-For GitHub Pages, configure the `main` branch and `/ (root)` as the publishing source after confirming the site is eligible under the hosting terms. Change canonical URLs and the sitemap together if the public URL changes. No credentials or private Drive links belong in this repository.
+If necessary, rollback by restoring branch-based publication from main/root while the original snapshot is still present. No credentials or private Drive links belong in this repository.
 
 ## Design
 
@@ -56,4 +71,3 @@ All artwork and brand assets are reserved by Mellow Poppy. Only designated sampl
 - GitHub project Pages serves this site under `/mellow-poppy/`. Search engines only consult robots.txt at the origin root, so the repository's robots.txt is not authoritative for this hosting layout. It becomes authoritative if a dedicated domain points to the site. Until then submit the sitemap directly in Search Console; do not alter another repository's root robots.txt without checking its owner and directives.
 - Keep canonical URLs, sitemap and social metadata aligned if a dedicated domain is connected.
 - Use original approved illustrations for Pinterest posts, linking to the relevant book or free printable page. Do not publish full book interiors.
-
