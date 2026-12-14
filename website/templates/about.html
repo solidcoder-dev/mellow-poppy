@@ -1,0 +1,39 @@
+  <main class="shell" id="main">
+    <section class="page-intro about-intro">
+      <h1>{{about.heading}}</h1>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-tagline">
+      <div class="about-story">
+        <h2 id="about-tagline">{{about.tagline}}</h2>
+        <p>{{about.story}}</p>
+      </div>
+{{{featuredArtwork}}}
+    </section>
+
+    <section class="section about-approach" aria-labelledby="approach-heading">
+      <h2 id="approach-heading">{{about.different}}</h2>
+      <div class="about-values">
+        <div>
+          <h3>{{about.simple}}</h3>
+          <p>{{about.simpleText}}</p>
+        </div>
+        <div>
+          <h3>{{about.characters}}</h3>
+          <p>{{about.charactersText}}</p>
+        </div>
+        <div>
+          <h3>{{about.pace}}</h3>
+          <p>{{about.paceText}}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-next" aria-labelledby="about-next-heading">
+      <h2 id="about-next-heading">{{about.next}}</h2>
+      <div class="book-actions">
+        <a class="action" href="{{routes.free}}">{{actions.try}}</a>
+        <a class="text-link" href="{{routes.home}}">{{actions.explore}}</a>
+      </div>
+    </section>
+  </main>

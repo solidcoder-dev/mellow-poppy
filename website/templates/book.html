@@ -1,0 +1,22 @@
+  <main class="shell" id="main">
+    <section class="detail">
+      <div class="detail-intro">
+        <p class="collection">{{book.collection}}</p>
+        <h1>{{book.title}}<span class="book-subtitle">{{book.subtitle}}</span></h1>
+        <div class="book-actions">
+          <a class="action" href="{{book.amazonUrl}}">{{actions.buy}}</a>
+          {{{freeLink}}}
+        </div>
+      </div>
+      <img class="detail-cover" src="{{book.cover}}" width="800" height="800" alt="{{book.coverAlt}}" fetchpriority="high">
+      <div class="detail-copy">
+        <p>{{book.story}}</p>
+        <p class="facts">{{book.facts}}</p>
+        <p class="facts">{{book.features}}</p>
+      </div>
+    </section>
+
+{{{gallerySection}}}
+  </main>
+
+{{{dialog}}}

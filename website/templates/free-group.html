@@ -1,0 +1,12 @@
+<section class="section free-book" id="{{book.slug}}" aria-labelledby="{{book.slug}}-heading">
+      <h2 id="{{book.slug}}-heading"><a class="title-link" href="{{book.route}}">{{book.title}}</a></h2>
+      <p class="collection">{{book.collection}}</p>
+      <div class="book-actions">
+        <a class="action" href="{{book.amazonUrl}}">{{actions.buy}}</a>
+        <a class="text-link" href="{{book.route}}">{{actions.view}}</a>
+      </div>
+      <div class="free-pages-grid">
+        {{{samples}}}
+      </div>
+      <p class="note">{{free.note}}</p>
+    </section>

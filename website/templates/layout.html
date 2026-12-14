@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="{{language}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{meta.title}}</title>
+  <meta name="description" content="{{meta.description}}">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="{{meta.canonical}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{meta.title}}">
+  <meta property="og:description" content="{{meta.description}}">
+  <meta property="og:url" content="{{meta.canonical}}">
+  <meta property="og:image" content="{{meta.image}}">
+  <meta property="og:image:alt" content="{{meta.imageAlt}}">
+  <meta property="og:site_name" content="Mellow Poppy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{meta.title}}">
+  <meta name="twitter:description" content="{{meta.description}}">
+  <meta name="twitter:image" content="{{meta.image}}">
+  <meta name="twitter:image:alt" content="{{meta.imageAlt}}">
+  <link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{assets}}css/styles.css?v=7">
+  <script defer src="{{assets}}js/main.js"></script>
+  <script type="application/ld+json">{{{schema}}}</script>
+{{{alternates}}}
+</head>
+<body>
+  <a class="skip" href="#main">{{skip}}</a>
+  <header class="shell site-header">
+    <a class="brand" href="{{routes.home}}"><img src="{{assets}}images/wordmark.svg" width="520" height="80" alt="Mellow Poppy"></a>
+    <nav class="nav" aria-label="{{nav.label}}">
+      <a href="{{routes.home}}"{{{active.books}}}>{{nav.books}}</a>
+      <a href="{{routes.free}}"{{{active.free}}}>{{nav.free}}</a>
+      <a href="{{routes.about}}"{{{active.about}}}>{{nav.about}}</a>
+    </nav>
+  </header>
+{{{content}}}
+  <footer class="shell site-footer">
+    <small>{{footer}}</small>
+  </footer>
+</body>
+</html>
