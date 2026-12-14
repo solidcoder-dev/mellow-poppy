@@ -51,9 +51,9 @@ Target: <https://solidcoder-dev.github.io/mellow-poppy/>.
 
 The original root HTML files, sitemap and legacy validator are retained as a fallback snapshot during migration. The existing branch-based site remains unchanged until the first validated GitHub Actions deployment. Do not edit legacy pages as the source of the generated site.
 
-1. Check the **Build and deploy Pages** workflow in Actions. The build runs on pushes to main and pull requests; deployment is skipped if the repository is still configured for branch publishing.
+1. Check the **Build and deploy Pages** workflow in Actions. The workflow runs only on manual dispatch from main. Commits and pull requests do not start a build or deployment. Deployment is skipped if the repository is still configured for branch publishing.
 2. After a successful build, set **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-3. Run **Build and deploy Pages** manually from main. The workflow uploads only `dist/` and deploys after validation.
+3. Whenever a release is ready, run **Build and deploy Pages** manually from main (Actions → Run workflow). The workflow runs the language tests and build validation, uploads only `dist/` and deploys after validation.
 4. Verify all five locales and existing English URLs on the public site before removing the legacy snapshot in a separate cleanup.
 
 If necessary, rollback by restoring branch-based publication from main/root while the original snapshot is still present. No credentials or private Drive links belong in this repository.
