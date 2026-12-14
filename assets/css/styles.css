@@ -314,6 +314,43 @@ button:focus-visible {
   text-underline-offset: 0.2em;
 }
 
+.book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+}
+
+.free-book > .collection {
+  margin-top: var(--space-1);
+}
+
+.free-pages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.free-page {
+  min-width: 0;
+  max-width: 22rem;
+}
+
+.free-page img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.free-page h3 {
+  margin-top: var(--space-2);
+}
+
+.free-page .note {
+  margin-top: var(--space-1);
+}
+
 .sample {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

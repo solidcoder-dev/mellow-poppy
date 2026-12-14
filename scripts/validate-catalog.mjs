@@ -10,6 +10,7 @@ const books = JSON.parse(read("data/books.json"));
 const published = books.filter(book => book.status === "published");
 const homepage = read("index.html");
 const sitemap = read("sitemap.xml");
+const freePages = read("free-coloring-pages/index.html");
 const errors = [];
 
 const articles = [...homepage.matchAll(/<article\b[^>]*\bclass="book"[^>]*>[\s\S]*?<\/article>/g)]
@@ -20,6 +21,11 @@ if (articles.length !== published.length) {
 }
 
 const slugs = new Set();
+const freeGroups = [...freePages.matchAll(/<section\b[^>]*\bclass="section free-book"[^>]*>[\s\S]*?<\/section>/g)].map(match => match[0]);
+
+if (freeGroups.length !== published.filter(book => book.freePages?.length).length) {
+  errors.push("Free page group count does not match the catalog.");
+}
 
 for (const book of published) {
   if (!book.slug || slugs.has(book.slug) || book.path !== `books/${book.slug}/`) {
@@ -44,10 +50,45 @@ for (const book of published) {
   } else {
     const page = read(pagePath);
 
+    if (book.freePages?.length && !page.includes(`href="../../free-coloring-pages/#${book.slug}"`)) {
+      errors.push(`Missing book-to-samples link: ${book.slug}`);
+    }
+
     if (!page.includes(`<h1>${title}<`) ||
         !page.includes(`>${collection}</p>`) ||
         !page.includes(`href="${book.amazonUrl}"`)) {
       errors.push(`Book page metadata mismatch: ${book.slug}`);
+    }
+  }
+
+  if (!Array.isArray(book.freePages)) {
+    errors.push(`Missing freePages array: ${book.slug}`);
+  } else if (book.freePages.length) {
+    const group = freeGroups.find(item => item.includes(`id="${book.slug}"`));
+
+    if (!group || !group.includes(`href="../${book.path}"`) ||
+        !group.includes(`href="${book.amazonUrl}"`)) {
+      errors.push(`Missing sample group or book links: ${book.slug}`);
+    } else {
+      const sampleSlugs = new Set();
+      const samples = [...group.matchAll(/<article\b[^>]*\bclass="free-page"[^>]*>[\s\S]*?<\/article>/g)].map(match => match[0]);
+
+      if (samples.length !== book.freePages.length) {
+        errors.push(`Sample count mismatch: ${book.slug}`);
+      }
+
+      for (const sample of book.freePages) {
+        const item = samples.find(html => html.includes(`id="${book.slug}-${sample.slug}"`));
+        if (!sample.slug || sampleSlugs.has(sample.slug) || !sample.file ||
+            !sample.file.startsWith(`assets/images/${book.slug}/`) ||
+            !existsSync(resolve(root, sample.file)) || !item ||
+            !item.includes(`href="../${sample.file}" download=`) ||
+            !item.includes(`src="../${sample.file}"`) ||
+            !item.includes(`>${escapeHtml(sample.title)}</h3>`)) {
+          errors.push(`Invalid or missing sample: ${book.slug}/${sample.slug}`);
+        }
+        sampleSlugs.add(sample.slug);
+      }
     }
   }
 
