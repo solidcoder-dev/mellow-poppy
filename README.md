@@ -28,7 +28,13 @@ Open <http://localhost:8000>.
 1. Select approved covers, public samples and publication metadata from Studio in Google Drive.
 2. Copy optimized assets into `assets/images/<slug>/`; never publish full book interiors or internal production files.
 3. Add the book to `data/books.json`, the homepage catalog and its own static HTML page. Keep visible content, metadata and sitemap consistent.
-4. Check local links, mobile layout and image accessibility. Commit changes using Angular Commit Convention.
+4. Check local links, mobile layout and image accessibility. Run the catalog validation below. Commit changes using Angular Commit Convention.
+
+## Validate the catalog
+
+Run `node scripts/validate-catalog.mjs` before publishing a new book (Node.js is optional for local validation; the website itself needs no dependencies or build).
+
+The check compares published catalog entries against the homepage, individual pages, cover files and sitemap. Collection filters appear only when at least five books and two collections are available.
 
 ## Deployment
 

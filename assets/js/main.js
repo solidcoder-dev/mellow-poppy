@@ -14,7 +14,7 @@ function initializeCollectionFilters(catalog) {
   const books = [...catalog.querySelectorAll("[data-collection]")];
   const collections = [...new Set(books.map(book => book.dataset.collection))];
 
-  if (collections.length < 2) {
+  if (books.length < 5 || collections.length < 2) {
     return;
   }
 
@@ -29,7 +29,13 @@ function initializeCollectionFilters(catalog) {
     filters.append(button);
   }
 
-  catalog.before(filters);
+  const status = document.createElement("p");
+  status.className = "catalog-status";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  status.textContent = `${books.length} books shown`;
+
+  catalog.before(filters, status);
 
   function selectCollection(collection, selectedButton) {
     for (const button of filters.querySelectorAll("button")) {
@@ -39,6 +45,9 @@ function initializeCollectionFilters(catalog) {
     for (const book of books) {
       book.hidden = collection !== "All books" && book.dataset.collection !== collection;
     }
+
+    const visibleCount = books.filter(book => !book.hidden).length;
+    status.textContent = `${visibleCount} ${visibleCount === 1 ? "book" : "books"} shown`;
   }
 }
 
