@@ -6,5 +6,12 @@
     "pt",
     "fr",
     "de"
-  ]
+  ],
+  "names": {
+    "en": "English",
+    "es": "Español",
+    "pt": "Português",
+    "fr": "Français",
+    "de": "Deutsch"
+  }
 }
