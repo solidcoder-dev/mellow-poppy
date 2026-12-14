@@ -13,6 +13,9 @@ const sitemap = read("sitemap.xml");
 const freePages = read("free-coloring-pages/index.html");
 const errors = [];
 
+const baseUrl = "https://solidcoder-dev.github.io/mellow-poppy/";
+const staticPages = ["index.html", "free-coloring-pages/index.html", "about/index.html"];
+
 const articles = [...homepage.matchAll(/<article\b[^>]*\bclass="book"[^>]*>[\s\S]*?<\/article>/g)]
   .map(match => match[0]);
 
@@ -98,6 +101,17 @@ for (const book of published) {
 
   if (!sitemap.includes(`/${book.path}</loc>`)) {
     errors.push(`Missing sitemap entry: ${book.slug}`);
+  }
+}
+
+for (const path of [...staticPages, ...published.map(book => `${book.path}index.html`)]) {
+  const page = read(path);
+  const url = baseUrl + path.replace(/index\.html$/, "");
+
+  if ([...page.matchAll(/<h1(?:\s[^>]*)?>/g)].length !== 1 ||
+      !page.includes(`rel="canonical" href="${url}"`) ||
+      !sitemap.includes(`<loc>${url}</loc>`)) {
+    errors.push(`Heading, canonical or sitemap mismatch: ${path}`);
   }
 }
 
