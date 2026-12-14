@@ -1,7 +1,7 @@
 /* 1. Design tokens */
 
 :root {
-  --color-paper: #fffcf8;
+  --color-paper: #ffffff;
   --color-cream: #f5e7da;
   --color-ink: #76553d;
   --color-ink-dark: #5a402e;
@@ -11,14 +11,14 @@
   --color-joy: #f0d8e0;
   --color-simple: #e0e2f2;
   --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-heading: Georgia, "Times New Roman", serif;
+  --font-heading: var(--font-body);
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2rem;
   --space-5: 3rem;
-  --space-section: clamp(2.5rem, 5vw, 4.5rem);
-  --content-width: 70rem;
+  --space-section: clamp(2rem, 4vw, 3.5rem);
+  --content-width: 60rem;
   --gutter: clamp(1rem, 3vw, 2rem);
 }
 
@@ -49,23 +49,23 @@ p {
 h1,
 h2,
 h3 {
-  color: var(--color-ink);
+  color: var(--color-body);
   font-family: var(--font-heading);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 
 h1 {
-  font-size: clamp(2.5rem, 5.5vw, 4rem);
+  font-size: clamp(1.85rem, 4vw, 2.75rem);
 }
 
 h2 {
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
 }
 
 h3 {
-  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
 }
 
 p {
@@ -137,11 +137,14 @@ button:focus-visible {
 }
 
 .brand {
-  color: var(--color-ink);
-  font-size: clamp(1.35rem, 3vw, 1.75rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.brand img {
+  width: clamp(9rem, 20vw, 11rem);
+  height: auto;
 }
 
 .nav {
@@ -217,22 +220,7 @@ button:focus-visible {
 }
 
 .collection {
-  width: fit-content;
   font-weight: 400;
-  color: var(--color-body);
-  background: linear-gradient(transparent 65%, var(--collection-accent, transparent) 65%);
-}
-
-.collection[data-line="Soft & Simple"] {
-  --collection-accent: var(--color-simple);
-}
-
-.collection[data-line="Little Joys"] {
-  --collection-accent: var(--color-joy);
-}
-
-.collection[data-line="Dreamy Days"] {
-  --collection-accent: var(--color-dreamy);
 }
 
 .filters {
@@ -461,10 +449,6 @@ button:focus-visible {
 
 .site-footer {
   padding-block: var(--space-3) var(--space-4);
-}
-
-.site-footer p {
-  margin-block: var(--space-1);
   color: var(--color-muted);
 }
 
