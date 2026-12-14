@@ -142,7 +142,7 @@ button:focus-visible {
 .site-header {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-1);
   padding-block: var(--space-2);
 }
@@ -161,7 +161,95 @@ button:focus-visible {
 .nav {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(1rem, 3vw, 2rem);
+  align-items: center;
+  justify-content: center;
+  gap: 0 clamp(0.375rem, 2.2vw, 2rem);
+  max-width: 100%;
+}
+
+.language-selector {
+  position: relative;
+  flex: none;
+  color: var(--color-ink);
+}
+
+.language-selector summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  min-width: 44px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.language-selector summary::-webkit-details-marker {
+  display: none;
+}
+
+.language-globe {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+}
+
+.language-chevron {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.language-selector[open] .language-chevron {
+  transform: rotate(180deg);
+}
+
+.language-options {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  right: 0;
+  min-width: 10rem;
+  margin: 0;
+  padding: 0.375rem;
+  list-style: none;
+  background: var(--color-paper);
+  border: 1px solid var(--color-cream);
+  border-radius: var(--radius-control);
+  box-shadow: 0 4px 16px rgba(81, 75, 69, 0.09);
+}
+
+.nav .language-options a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.nav .language-options a:hover,
+.nav .language-options a:focus-visible,
+.nav .language-options a[aria-current] {
+  background: var(--color-cream);
+  text-decoration: none;
+}
+
+.language-selector summary:hover {
+  color: var(--color-ink-dark);
+}
+
+@media (max-width: 37.99rem) {
+  .nav {
+    font-size: 0.875rem;
+    column-gap: clamp(0.375rem, 2vw, 1rem);
+  }
+
+  .language-chevron {
+    display: none;
+  }
 }
 
 .nav a {
@@ -635,6 +723,14 @@ button:focus-visible {
 /* 5. Responsive adjustments */
 
 @media (min-width: 38rem) {
+  .site-header {
+    justify-content: center;
+    align-items: center;
+    padding-block: var(--space-3);
+  }
+}
+
+@media (min-width: 52rem) {
   .site-header {
     flex-direction: row;
     flex-wrap: wrap;

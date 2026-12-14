@@ -70,8 +70,18 @@ export function generateWebsite(catalog, localization, templates) {
       const alternates=alternatives(route).map(([lang,href])=>'  <link rel="alternate" hreflang="'+escape(lang)+'" href="'+escape(href)+'">').join("\n");
       const detect=code===fallback && route==="";
       const languageAttributes=detect?' data-detect-language="true" data-language-base="'+escape(new URL(baseUrl).pathname)+'" data-languages="'+escape(languages.map(l=>l.code).join(","))+'" data-default-language="'+escape(fallback)+'"':"";
-      const languageScript=detect?'  <script type="module" src="'+escape(root+'assets/js/language.mjs')+'"></script>':"";
-      const html=make("layout",{content,languageAttributes,languageScript,schema:JSON.stringify(schema).replaceAll("<","\\u003c"),alternates,"meta.title":title,"meta.description":description,"meta.image":image,"meta.imageAlt":imageAlt,"meta.canonical":canonical});
+      const languageScript='  <script type="module" src="'+escape(root+'assets/js/language.mjs?v=2')+'"></script>';
+      const languageSelector=make("language-selector",{
+        "language.code":code.toUpperCase(),
+        "language.name":languages.find(l=>l.code===code).name,
+        choices:languages.map(l=>make("language-option",{
+          "choice.code":l.code,"choice.name":l.name,
+          "choice.href":root+prefix(l.code)+route+(l.code===fallback&&route===""?"?lang="+fallback:"") || "./",
+          "choice.current":l.code===code?' aria-current="true"':"",
+          "choice.check":l.code===code?'<span class="language-check" aria-hidden="true">✓</span>':""
+        })).join("\n")
+      });
+      const html=make("layout",{content,languageAttributes,languageScript,languageSelector,schema:JSON.stringify(schema).replaceAll("<","\\u003c"),alternates,"meta.title":title,"meta.description":description,"meta.image":image,"meta.imageAlt":imageAlt,"meta.canonical":canonical});
       if (/\{\{\{?[\w.-]+\}\}\}?/.test(html)) throw Error("Unresolved template: "+canonical);
       put(prefix(code)+route+"index.html",html);
     }
