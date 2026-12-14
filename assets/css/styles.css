@@ -36,7 +36,14 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
+}
+
+main {
+  flex: 1;
 }
 
 h1,
@@ -168,9 +175,17 @@ button:focus-visible {
   text-underline-offset: 0.35em;
 }
 
+.page-intro {
+  padding-top: var(--space-3);
+}
+
 .page-intro p {
-  margin-top: var(--space-2);
-  font-size: 1rem;
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+}
+
+.page-intro + .section {
+  margin-top: var(--space-3);
 }
 
 .action {
@@ -248,30 +263,14 @@ button:focus-visible {
 
 .catalog {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: clamp(1rem, 3vw, 2rem);
-  margin-top: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  align-items: start;
+  gap: var(--space-4);
 }
 
 .book {
   min-width: 0;
   max-width: 22rem;
-}
-
-.catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) {
-  grid-column: 1 / -1;
-  max-width: none;
-}
-
-.catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-link {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-copy {
-  margin-top: 0;
 }
 
 .book-link {
@@ -290,8 +289,11 @@ button:focus-visible {
   margin-top: var(--space-2);
 }
 
-.book-copy h2,
-.book-copy p + p,
+.book-copy h2 {
+  margin-top: var(--space-1);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
 .book-copy h2 + p {
   margin-top: var(--space-1);
 }
@@ -317,8 +319,18 @@ button:focus-visible {
 .book-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-1) var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.book-actions .action,
+.book-actions .text-link {
+  margin-top: 0;
+}
+
+.free-book + .free-book {
+  margin-top: var(--space-5);
 }
 
 .free-book > .collection {
@@ -328,7 +340,8 @@ button:focus-visible {
 .free-pages-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-  gap: var(--space-3);
+  align-items: start;
+  gap: var(--space-4);
   margin-top: var(--space-3);
 }
 
@@ -345,36 +358,19 @@ button:focus-visible {
 
 .free-page h3 {
   margin-top: var(--space-2);
+  font-size: 1.125rem;
 }
 
 .free-page .note {
   margin-top: var(--space-1);
 }
 
-.sample {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.sample img {
-  width: 100%;
-  max-width: 22rem;
-  background: white;
-}
-
-.sample p,
 .about p {
   margin-top: var(--space-2);
 }
 
 .about {
   max-width: 46rem;
-}
-
-.page-intro {
-  padding-top: var(--space-4);
 }
 
 .detail {
@@ -512,12 +508,6 @@ button:focus-visible {
 
 /* 5. Responsive adjustments */
 
-@media (max-width: 22rem) {
-  .catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-link {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (min-width: 38rem) {
   .site-header {
     flex-direction: row;
@@ -530,30 +520,6 @@ button:focus-visible {
 }
 
 @media (min-width: 46rem) {
-  .catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-link {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--space-4);
-  }
-
-  .catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-link img {
-    max-width: 23rem;
-  }
-
-  .sample {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--space-4);
-  }
-
-  .sample img {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .sample > div {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
   .detail {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
