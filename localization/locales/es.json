@@ -59,5 +59,22 @@
   "samples.better-together.picnic-in-the-park.alt": "Tres hermanos gatos disfrutan de un pícnic, dibujo para colorear",
   "samples.better-together.planting-seeds.title": "Plantando semillas",
   "samples.better-together.planting-seeds.alt": "Hermanos gatos plantando semillas, dibujo para colorear",
-  "nav.language": "Idioma"
+  "nav.language": "Idioma",
+  "privacy.heading": "Privacidad y cookies",
+  "privacy.description": "Información sobre privacidad y cookies de Mellow Poppy.",
+  "privacy.aboutHeading": "Sobre esta web",
+  "privacy.aboutText": "Mellow Poppy publica libros para colorear y ofrece láminas gratuitas. No vendemos productos ni recogemos datos de pago en esta web.",
+  "privacy.controllerHeading": "Responsable y contacto",
+  "privacy.controllerPending": "La identidad legal del responsable y sus datos de contacto están pendientes de confirmación. La analítica opcional seguirá desactivada hasta completar estos datos y la información de privacidad.",
+  "privacy.hostingHeading": "Alojamiento y enlaces externos",
+  "privacy.hostingText": "GitHub Pages aloja esta web y puede tratar información técnica de conexión, incluidas direcciones IP, para prestar el servicio y garantizar su seguridad. Los enlaces a Amazon abren un servicio independiente con sus propias políticas de privacidad y cookies.",
+  "privacy.storageHeading": "Cookies y almacenamiento local",
+  "privacy.storageText": "La elección de idioma puede guardarse localmente en tu navegador hasta que la borres o cambies de idioma. Sirve para proporcionar el idioma solicitado, no para medir tu actividad.",
+  "privacy.analyticsHeading": "Analítica opcional",
+  "privacy.analyticsDisabled": "Google Analytics está desactivado actualmente. Esta web no instala cookies analíticas ni envía datos analíticos a Google.",
+  "privacy.rightsHeading": "Tus derechos",
+  "privacy.rightsText": "La normativa de protección de datos aplicable reconoce los derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición, según corresponda. Puedes retirar tu consentimiento en cualquier momento y reclamar ante la autoridad de control competente, incluida la Agencia Española de Protección de Datos (AEPD).",
+  "privacy.githubLink": "Política de privacidad de GitHub",
+  "privacy.googleLink": "Política de privacidad de Google",
+  "privacy.authorityLink": "Agencia Española de Protección de Datos"
 }

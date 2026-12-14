@@ -806,3 +806,11 @@ button:focus-visible {
     margin-inline: 0;
   }
 }
+
+/* Privacy information */
+.privacy-copy { max-width: 61ch; margin-inline: auto; }
+.privacy-copy section { margin-top: var(--space-4); }
+.privacy-copy h2 { font-size: 1.15rem; }
+.privacy-copy p { margin-top: var(--space-1); overflow-wrap: anywhere; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-2); font-size: .875rem; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }

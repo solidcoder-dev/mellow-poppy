@@ -24,7 +24,7 @@ export async function validateWebsite(catalog = null, localization = null) {
   localization ??= await loadLanguages();
   const {default:fallback,languages} = localization;
   const prefix = code => code === fallback ? "" : code + "/";
-  const routes = ["", "free-coloring-pages/", "about/", ...catalog.map(b=>b.path)];
+  const routes = ["", "free-coloring-pages/", "about/", "privacy/", ...catalog.map(b=>b.path)];
   const url = (code,route) => baseUrl + prefix(code) + route;
   const expected = new Map(languages.flatMap(({code})=>routes.map(route=>[prefix(code)+route+"index.html",{code,route}])));
   const paths = await htmlFiles(root);
@@ -52,6 +52,9 @@ export async function validateWebsite(catalog = null, localization = null) {
       ensure(html.includes('hreflang="'+lang+'" href="'+href+'"'), "Missing alternate: "+path+" "+lang);
       ensure(sitemap.includes('hreflang="'+lang+'" href="'+href+'"'), "Missing sitemap alternate: "+href);
     }
+    const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0] || "";
+    const privacyLink = footer.match(/href="([^"]*privacy\/)"/)?.[1];
+    ensure(privacyLink && new URL(privacyLink,canonical).href===url(code,"privacy/"),"Missing localized privacy link: "+path);
     const nav = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
     const selector = nav.match(/<details class="language-selector"[\s\S]*?<\/details>/)?.[0] || "";
     const choices = [...selector.matchAll(/<a href="([^"]+)" lang="([^"]+)" data-language-choice="([^"]+)"([^>]*)>/g)];

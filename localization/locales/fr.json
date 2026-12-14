@@ -59,5 +59,22 @@
   "samples.better-together.picnic-in-the-park.alt": "Trois chats profitent d’un pique-nique, illustration à colorier",
   "samples.better-together.planting-seeds.title": "Planter des graines",
   "samples.better-together.planting-seeds.alt": "Des chats plantent des graines, illustration à colorier",
-  "nav.language": "Langue"
+  "nav.language": "Langue",
+  "privacy.heading": "Confidentialité et cookies",
+  "privacy.description": "Informations sur la confidentialité et les cookies de Mellow Poppy.",
+  "privacy.aboutHeading": "À propos de ce site",
+  "privacy.aboutText": "Mellow Poppy publie des livres de coloriage et propose des pages gratuites à imprimer. Nous ne vendons pas de produits et ne recueillons pas de données de paiement sur ce site.",
+  "privacy.controllerHeading": "Responsable et contact",
+  "privacy.controllerPending": "L’identité légale du responsable du traitement et ses coordonnées restent à confirmer. La mesure d’audience facultative restera désactivée jusqu’à ce que ces données et les informations de confidentialité soient complètes.",
+  "privacy.hostingHeading": "Hébergement et liens externes",
+  "privacy.hostingText": "GitHub Pages héberge ce site et peut traiter des informations techniques de connexion, dont les adresses IP, pour assurer le service et sa sécurité. Les liens vers Amazon ouvrent un service distinct, soumis à ses propres politiques de confidentialité et de cookies.",
+  "privacy.storageHeading": "Cookies et stockage local",
+  "privacy.storageText": "Votre choix de langue peut être conservé localement dans votre navigateur jusqu’à son effacement ou sa modification. Il sert à fournir la langue demandée, et non à mesurer votre activité.",
+  "privacy.analyticsHeading": "Mesure d’audience facultative",
+  "privacy.analyticsDisabled": "Google Analytics est actuellement désactivé. Ce site ne dépose aucun cookie de mesure d’audience et n’envoie aucune donnée analytique à Google.",
+  "privacy.rightsHeading": "Vos droits",
+  "privacy.rightsText": "La réglementation applicable prévoit des droits d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition, selon le cas. Vous pouvez retirer votre consentement à tout moment et déposer une réclamation auprès de l’autorité de contrôle compétente, dont l’Agence espagnole de protection des données (AEPD).",
+  "privacy.githubLink": "Politique de confidentialité de GitHub",
+  "privacy.googleLink": "Politique de confidentialité de Google",
+  "privacy.authorityLink": "Agence espagnole de protection des données"
 }

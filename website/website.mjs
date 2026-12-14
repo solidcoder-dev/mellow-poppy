@@ -8,12 +8,12 @@ function render(template, values) {
   return template.replace(/\{\{\{([\w.-]+)\}\}\}|\{\{([\w.-]+)\}\}/g, (_, raw, key) => raw ? read(raw) : escape(read(key)));
 }
 
-export function generateWebsite(catalog, localization, templates) {
+export function generateWebsite(catalog, localization, templates, privacy) {
   const { default: fallback, languages } = localization;
   const output = new Map();
   const prefix = code => code === fallback ? "" : code + "/";
   const url = (code, route) => baseUrl + prefix(code) + route;
-  const routes = ["", "free-coloring-pages/", "about/", ...catalog.map(b => b.path)];
+  const routes = ["", "free-coloring-pages/", "about/", "privacy/", ...catalog.map(b => b.path)];
   const organization = {"@type":"Organization","@id":baseUrl+"#publisher",name:"Mellow Poppy",url:baseUrl,logo:baseUrl+"assets/images/wordmark.svg"};
   const website = {"@type":"WebSite","@id":baseUrl+"#website",name:"Mellow Poppy",url:baseUrl,publisher:{"@id":organization["@id"]}};
   const bookId = b => url(fallback,b.path)+"#book";
@@ -36,7 +36,7 @@ export function generateWebsite(catalog, localization, templates) {
       const root = "../".repeat((prefix(code)+route).split("/").filter(Boolean).length);
       const relative = r => root+prefix(code)+r || "./";
       const rHome = relative("") + (code === fallback ? "?lang=" + fallback : ""), rFree = relative("free-coloring-pages/"), rAbout = relative("about/");
-      const common = {...messages,language:code,root,assets:root+"assets/","routes.home":rHome,"routes.free":rFree,"routes.about":rAbout,"active.books":route===""?' aria-current="page"':book?' aria-current="true"':"","active.free":route==="free-coloring-pages/"?' aria-current="page"':"","active.about":route==="about/"?' aria-current="page"':""};
+      const common = {...messages,language:code,root,assets:root+"assets/","routes.home":rHome,"routes.free":rFree,"routes.about":rAbout,"routes.privacy":relative("privacy/"),"active.books":route===""?' aria-current="page"':book?' aria-current="true"':"","active.free":route==="free-coloring-pages/"?' aria-current="page"':"","active.about":route==="about/"?' aria-current="page"':""};
       const make = (name,values={}) => render(templates[name],{...common,...values});
       const canonical = url(code,route);
       const product = (b,key) => t("products."+b.slug+"."+key);
@@ -61,6 +61,14 @@ export function generateWebsite(catalog, localization, templates) {
         if(featured){image=baseUrl+featured.sample.file;imageAlt=sampleText(featured.book,featured.sample,"alt");}
         content=make("free-pages",{groups:catalog.filter(b=>b.freePages?.length).map(b=>make("free-group",{...bookValues(b),samples:b.freePages.map(s=>make("free-sample",sampleValues(b,s))).join("\n")})).join("\n")});
         schema={"@context":"https://schema.org",...page,"@type":"CollectionPage","@id":canonical+"#collection",name:t("free.heading"),description,mainEntity:{"@type":"ItemList",numberOfItems:allSamples.length,itemListElement:allSamples.map(({book:b,sample:s},i)=>({"@type":"ListItem",position:i+1,item:{"@type":"ImageObject",name:sampleText(b,s,"title"),url:canonical+"#"+b.slug+"-"+s.slug,contentUrl:baseUrl+s.file,caption:t("free.caption")+" "+b.title,isPartOf:{"@id":bookId(b)},width:s.width,height:s.height}}))}};
+      } else if (route==="privacy/") {
+        title=t("privacy.heading")+" | Mellow Poppy"; description=t("privacy.description");
+        const controller=privacy?.controller;
+        const details=controller?.name && controller?.contactEmail
+          ? '<p>'+escape(controller.name)+'</p><p><a href="mailto:'+escape(controller.contactEmail)+'">'+escape(controller.contactEmail)+'</a></p>'+(controller.address?'<p>'+escape(controller.address)+'</p>':"")
+          : '<p>'+escape(t("privacy.controllerPending"))+'</p>';
+        content=make("privacy",{"privacy.controllerDetails":details});
+        schema={"@context":"https://schema.org",...page,name:t("privacy.heading"),description};
       } else {
         title=t("about.title"); description=t("about.description");
         const featuredArtwork=featured?make("about-artwork",{"featured.sampleRoute":rFree+"#"+featured.book.slug+"-"+featured.sample.slug,"featured.file":root+featured.sample.file,"featured.alt":sampleText(featured.book,featured.sample,"alt"),"featured.title":sampleText(featured.book,featured.sample,"title"),"featured.width":featured.sample.width,"featured.height":featured.sample.height,"featured.bookRoute":relative(featured.book.path),"featured.bookTitle":featured.book.title}):"";

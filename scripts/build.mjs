@@ -12,7 +12,9 @@ const dir = resolve(root, "website/templates");
 const templates = Object.fromEntries(await Promise.all((await readdir(dir)).filter(name => name.endsWith(".html")).map(async name => [name.slice(0, -5), await readFile(resolve(dir, name), "utf8")])));
 const catalog = await loadCatalog();
 const localization = await loadLanguages();
-const output = generateWebsite(catalog, localization, templates);
+const privacy = JSON.parse(await readFile(resolve(root, "data/privacy.json"), "utf8"));
+if (privacy.analytics.enabled) throw Error("Analytics integration not yet available");
+const output = generateWebsite(catalog, localization, templates, privacy);
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 for (const [path, content] of output) {

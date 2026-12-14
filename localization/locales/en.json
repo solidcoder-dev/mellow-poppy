@@ -59,5 +59,22 @@
   "samples.better-together.picnic-in-the-park.alt": "Three cat siblings enjoying a picnic, black and white coloring illustration",
   "samples.better-together.planting-seeds.title": "Planting seeds",
   "samples.better-together.planting-seeds.alt": "Cat siblings planting seeds, black and white coloring illustration",
-  "nav.language": "Language"
+  "nav.language": "Language",
+  "privacy.heading": "Privacy & Cookies",
+  "privacy.description": "Privacy and cookie information for Mellow Poppy.",
+  "privacy.aboutHeading": "About this website",
+  "privacy.aboutText": "Mellow Poppy publishes coloring books and offers free printable pages. We do not sell products or collect payment details on this website.",
+  "privacy.controllerHeading": "Controller and contact",
+  "privacy.controllerPending": "The legal controller and contact details are pending confirmation. Optional analytics will remain disabled until these details and the privacy information have been completed.",
+  "privacy.hostingHeading": "Hosting and external links",
+  "privacy.hostingText": "GitHub Pages hosts this website and may process technical connection information, including IP addresses, for delivery and security. Links to Amazon open a separate service with its own privacy and cookie policies.",
+  "privacy.storageHeading": "Cookies and local storage",
+  "privacy.storageText": "Your language choice may be stored locally in your browser until you clear it or change the language. This is used to provide your requested language, not to measure your activity.",
+  "privacy.analyticsHeading": "Optional analytics",
+  "privacy.analyticsDisabled": "Google Analytics is currently disabled. No analytics cookies are placed or analytics data sent to Google by this site.",
+  "privacy.rightsHeading": "Your rights",
+  "privacy.rightsText": "Applicable data protection law gives you rights of access, rectification, erasure, restriction, portability and objection, as applicable. You may withdraw consent at any time and complain to the competent supervisory authority, including the Spanish Data Protection Agency (AEPD).",
+  "privacy.githubLink": "GitHub privacy statement",
+  "privacy.googleLink": "Google privacy policy",
+  "privacy.authorityLink": "Spanish Data Protection Agency"
 }

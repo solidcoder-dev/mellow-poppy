@@ -59,5 +59,22 @@
   "samples.better-together.picnic-in-the-park.alt": "Drei Katzengeschwister beim Picknick, Malvorlage",
   "samples.better-together.planting-seeds.title": "Samen säen",
   "samples.better-together.planting-seeds.alt": "Katzengeschwister säen Samen, Malvorlage",
-  "nav.language": "Sprache"
+  "nav.language": "Sprache",
+  "privacy.heading": "Datenschutz und Cookies",
+  "privacy.description": "Informationen zum Datenschutz und zu Cookies bei Mellow Poppy.",
+  "privacy.aboutHeading": "Über diese Website",
+  "privacy.aboutText": "Mellow Poppy veröffentlicht Malbücher und bietet kostenlose Vorlagen zum Ausdrucken an. Auf dieser Website verkaufen wir keine Produkte und erheben keine Zahlungsdaten.",
+  "privacy.controllerHeading": "Verantwortlicher und Kontakt",
+  "privacy.controllerPending": "Die rechtliche Identität des Verantwortlichen und seine Kontaktdaten müssen noch bestätigt werden. Die optionale Analyse bleibt deaktiviert, bis diese Angaben und die Datenschutzinformationen vollständig sind.",
+  "privacy.hostingHeading": "Hosting und externe Links",
+  "privacy.hostingText": "GitHub Pages hostet diese Website und kann technische Verbindungsdaten einschließlich IP-Adressen zur Bereitstellung und Sicherheit verarbeiten. Links zu Amazon öffnen einen separaten Dienst mit eigenen Datenschutz- und Cookie-Richtlinien.",
+  "privacy.storageHeading": "Cookies und lokale Speicherung",
+  "privacy.storageText": "Ihre Sprachauswahl kann lokal im Browser gespeichert werden, bis sie gelöscht oder geändert wird. Sie dient der Anzeige der gewünschten Sprache, nicht der Messung Ihrer Aktivität.",
+  "privacy.analyticsHeading": "Optionale Analyse",
+  "privacy.analyticsDisabled": "Google Analytics ist derzeit deaktiviert. Diese Website setzt keine Analyse-Cookies und sendet keine Analysedaten an Google.",
+  "privacy.rightsHeading": "Ihre Rechte",
+  "privacy.rightsText": "Das geltende Datenschutzrecht gewährt je nach Fall Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Sie können Ihre Einwilligung jederzeit widerrufen und sich bei der zuständigen Aufsichtsbehörde beschweren, darunter der spanischen Datenschutzbehörde (AEPD).",
+  "privacy.githubLink": "Datenschutzerklärung von GitHub",
+  "privacy.googleLink": "Datenschutzerklärung von Google",
+  "privacy.authorityLink": "Spanische Datenschutzbehörde"
 }

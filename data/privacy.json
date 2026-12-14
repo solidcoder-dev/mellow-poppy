@@ -1,0 +1,11 @@
+{
+  "controller": {
+    "name": null,
+    "contactEmail": null,
+    "address": null
+  },
+  "analytics": {
+    "enabled": false
+  },
+  "reviewed": false
+}
