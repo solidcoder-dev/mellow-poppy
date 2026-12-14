@@ -192,8 +192,15 @@ button:focus-visible {
   margin-top: var(--space-3);
 }
 
-.catalog-intro {
+.catalog-intro,
+.printables-intro,
+.gallery-section {
   text-align: center;
+}
+
+.printables-intro p,
+.gallery-section > p {
+  margin-inline: auto;
 }
 
 .action {
@@ -321,11 +328,14 @@ button:focus-visible {
   font-size: clamp(1.2rem, 2vw, 1.5rem);
 }
 
+.title-link,
 .book-copy h2 a {
   color: inherit;
   text-decoration: none;
 }
 
+.title-link:hover,
+.title-link:focus-visible,
 .book-copy h2 a:hover,
 .book-copy h2 a:focus-visible {
   text-decoration: underline;
@@ -352,21 +362,40 @@ button:focus-visible {
   margin-top: var(--space-5);
 }
 
-.free-book > .collection {
-  margin-top: var(--space-1);
+.free-book {
+  text-align: center;
 }
 
-.free-pages-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-  align-items: start;
+.free-book > .collection,
+.free-book > .note {
+  margin-inline: auto;
+}
+
+.free-book .book-actions {
+  justify-content: center;
+}
+
+.free-pages-grid,
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
   gap: var(--space-4);
   margin-top: var(--space-3);
 }
 
-.free-page {
+.free-page,
+.gallery figure {
+  flex: 1 1 14rem;
   min-width: 0;
-  max-width: 22rem;
+  max-width: 18rem;
+}
+
+.free-page:only-child,
+.gallery figure:only-child {
+  flex-basis: 24rem;
+  max-width: 24rem;
 }
 
 .free-page img {
@@ -381,8 +410,12 @@ button:focus-visible {
   font-size: 1.125rem;
 }
 
-.free-page .note {
-  margin-top: var(--space-1);
+.free-page .action {
+  margin-top: var(--space-2);
+}
+
+.free-book > .note {
+  margin-top: var(--space-3);
 }
 
 .about p {
@@ -400,9 +433,12 @@ button:focus-visible {
     "intro"
     "cover"
     "copy";
-  align-items: start;
+  justify-items: center;
   gap: var(--space-3);
+  max-width: 48rem;
+  margin-inline: auto;
   padding-block: var(--space-4);
+  text-align: center;
 }
 
 .detail-intro {
@@ -410,16 +446,24 @@ button:focus-visible {
   min-width: 0;
 }
 
+.detail-intro .book-actions {
+  justify-content: center;
+}
+
 .detail-cover {
   grid-area: cover;
   width: 100%;
-  max-width: 30rem;
+  max-width: 24rem;
   border-radius: var(--radius-artwork);
 }
 
 .detail-copy {
   grid-area: copy;
   min-width: 0;
+}
+
+.detail-copy p {
+  margin-inline: auto;
 }
 
 .detail h1 {
@@ -438,19 +482,12 @@ button:focus-visible {
 }
 
 .facts {
-  margin: var(--space-3) 0 0;
-  padding-left: 1.25rem;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: clamp(1rem, 3vw, 2rem);
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+  font-size: 0.875rem;
 }
 
 .gallery figure {
-  min-width: 0;
   margin: 0;
 }
 
@@ -568,7 +605,19 @@ button:focus-visible {
     grid-template-areas:
       "cover intro"
       "cover copy";
-    grid-template-rows: auto 1fr;
-    column-gap: clamp(2rem, 5vw, 4rem);
+    grid-template-rows: auto auto;
+    align-items: center;
+    align-content: center;
+    justify-items: start;
+    column-gap: var(--space-4);
+    text-align: left;
+  }
+
+  .detail-intro .book-actions {
+    justify-content: flex-start;
+  }
+
+  .detail-copy p {
+    margin-inline: 0;
   }
 }
