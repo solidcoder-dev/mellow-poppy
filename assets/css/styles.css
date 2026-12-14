@@ -168,33 +168,6 @@ button:focus-visible {
   text-underline-offset: 0.35em;
 }
 
-.hero {
-  padding-block: var(--space-2);
-  text-align: center;
-}
-
-.hero p {
-  margin-inline: auto;
-}
-
-.hero .hero-tagline {
-  margin-top: 0;
-  color: var(--color-body);
-  font-size: clamp(1.85rem, 4vw, 2.75rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-}
-
-.catalog-heading {
-  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
-}
-
-.hero + .section {
-  margin-top: var(--space-3);
-}
-
-.hero p,
 .page-intro p {
   margin-top: var(--space-2);
   font-size: 1rem;
@@ -317,9 +290,9 @@ button:focus-visible {
   margin-top: var(--space-2);
 }
 
-.book-copy h3,
+.book-copy h2,
 .book-copy p + p,
-.book-copy h3 + p {
+.book-copy h2 + p {
   margin-top: var(--space-1);
 }
 
@@ -335,8 +308,8 @@ button:focus-visible {
   text-underline-offset: 0.25em;
 }
 
-.book-link:hover h3,
-.book-link:focus-visible h3 {
+.book-link:hover h2,
+.book-link:focus-visible h2 {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -520,10 +493,6 @@ button:focus-visible {
 }
 
 @media (min-width: 46rem) {
-  .hero {
-    padding-block: var(--space-3);
-  }
-
   .catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-link {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--space-4);
@@ -546,10 +515,6 @@ button:focus-visible {
   .sample > div {
     grid-column: 2;
     grid-row: 1;
-  }
-
-  .home-sample img {
-    max-width: 18rem;
   }
 
   .detail {
