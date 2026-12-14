@@ -188,7 +188,7 @@ button:focus-visible {
   margin-top: var(--space-3);
 }
 
-.page-intro:has(+ #books) {
+.catalog-intro {
   text-align: center;
 }
 
@@ -266,21 +266,24 @@ button:focus-visible {
 }
 
 .catalog {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 18rem));
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  align-items: start;
+  align-items: flex-start;
   gap: var(--space-4);
 }
 
-/* Feature a single visible book, including filtered results. */
-.catalog:not(:has(> .book:not([hidden]) ~ .book:not([hidden]))) {
-  grid-template-columns: minmax(0, 24rem);
-  text-align: center;
+.book {
+  flex: 1 1 14rem;
+  min-width: 0;
+  max-width: 18rem;
 }
 
-.book {
-  min-width: 0;
+/* Feature a single visible book, including filtered results. */
+.catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) {
+  flex-basis: 24rem;
+  max-width: 24rem;
+  text-align: center;
 }
 
 .book-link {
@@ -530,6 +533,23 @@ button:focus-visible {
 }
 
 @media (min-width: 46rem) {
+  .catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) {
+    flex-basis: 48rem;
+    max-width: 48rem;
+    text-align: left;
+  }
+
+  .catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-copy {
+    margin-top: 0;
+  }
+
   .detail {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
