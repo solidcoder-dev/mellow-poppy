@@ -1,0 +1,10 @@
+{
+  "default": "en",
+  "supported": [
+    "en",
+    "es",
+    "pt",
+    "fr",
+    "de"
+  ]
+}
