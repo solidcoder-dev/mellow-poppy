@@ -88,5 +88,11 @@
   "consent.unset": "No choice yet",
   "consent.storageHeading": "Remembering your choice",
   "consent.storageText": "We store your analytics preference locally for 12 months (365 days), or until you clear it. A change to the purpose or policy version requires a new choice.",
-  "consent.change": "Change your preferences"
+  "consent.change": "Change your preferences",
+  "privacy.analyticsActive": "With your consent, Google Analytics 4 measures visits, book views, free-page download clicks and clicks to Amazon. It may process device and browser information, approximate location, page addresses, referrers and pseudonymous identifiers. We do not send names, payment details or purchase confirmations. We use consent as the legal basis for this optional measurement. Advertising storage and personalization are disabled.",
+  "privacy.analyticsCookies": "Analytics cookies (Google Analytics): mp_ga distinguishes browsers and mp_ga_* maintains session state. They are first-party cookies, with a configured maximum lifetime of 365 days and no automatic renewal on visits. Rejecting or withdrawing consent prevents further analytics and removes these cookies where accessible.",
+  "privacy.analyticsTransfers": "Google processes analytics data on our behalf. International transfers may occur; the applicable safeguards and contractual terms are described in Google's data processing terms and privacy policy.",
+  "privacy.retention": "User-level and event-level data retention (months):",
+  "privacy.googleTerms": "Google data processing terms",
+  "privacy.hostingBasis": "Hosting and delivery of the requested website rely on our legitimate interest in providing a secure website. Technical hosting logs are subject to the hosting provider's documented retention policy. You may contact the controller above to exercise your rights."
 }

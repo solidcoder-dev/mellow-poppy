@@ -4,7 +4,7 @@
         <p class="collection">{{book.collection}}</p>
         <h1>{{book.title}}<span class="book-subtitle">{{book.subtitle}}</span></h1>
         <div class="book-actions">
-          <a class="action" href="{{book.amazonUrl}}">{{actions.buy}}</a>
+          <a class="action" href="{{book.amazonUrl}}" data-analytics-event="click_amazon" data-book-id="{{book.slug}}">{{actions.buy}}</a>
           {{{freeLink}}}
         </div>
       </div>

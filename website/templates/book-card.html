@@ -7,7 +7,7 @@
             <h2 id="{{book.slug}}-title"><a href="{{book.route}}">{{book.title}}</a></h2>
             <p>{{book.short}}</p>
             <div class="book-actions">
-              <a class="action" href="{{book.amazonUrl}}" aria-label="{{actions.buy}}: {{book.title}}">{{actions.buy}}</a>
+              <a class="action" href="{{book.amazonUrl}}" data-analytics-event="click_amazon" data-book-id="{{book.slug}}" aria-label="{{actions.buy}}: {{book.title}}">{{actions.buy}}</a>
               <a class="text-link" href="{{book.route}}" aria-label="{{actions.view}}: {{book.title}}">{{actions.view}}</a>
             </div>
           </div>

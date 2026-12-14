@@ -22,6 +22,7 @@ async function htmlFiles(dir) {
 export async function validateWebsite(catalog = null, localization = null) {
   catalog ??= await loadCatalog();
   localization ??= await loadLanguages();
+  const privacy=JSON.parse(await readFile(fileURLToPath(new URL("../data/privacy.json",import.meta.url)),"utf8"));
   const {default:fallback,languages} = localization;
   const prefix = code => code === fallback ? "" : code + "/";
   const routes = ["", "free-coloring-pages/", "about/", "privacy/", ...catalog.map(b=>b.path)];
@@ -58,6 +59,9 @@ export async function validateWebsite(catalog = null, localization = null) {
     ensure(footer.includes('data-cookie-preferences')&&footer.includes('privacy/#cookie-preferences"'),"Missing cookie preferences: "+path);
     ensure(html.includes('data-cookie-notice')&&html.includes('data-consent-choice="accepted"')&&html.includes('data-consent-choice="rejected"'),"Missing consent notice: "+path);
     ensure(html.includes('js/privacy.mjs?v=1'),"Missing shared consent module: "+path);
+    ensure(html.includes('data-enabled="'+String(privacy.analytics.enabled)+'"'),"Wrong analytics consent config: "+path);
+    ensure(!html.includes("googletagmanager.com/gtag/js"),"External analytics must not load from HTML: "+path);
+    ensure(html.includes('data-ga-id="'+privacy.analytics.measurementId+'"')===privacy.analytics.enabled,"Wrong analytics activation: "+path);
     const nav = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
     const selector = nav.match(/<details class="language-selector"[\s\S]*?<\/details>/)?.[0] || "";
     const choices = [...selector.matchAll(/<a href="([^"]+)" lang="([^"]+)" data-language-choice="([^"]+)"([^>]*)>/g)];
@@ -76,7 +80,7 @@ export async function validateWebsite(catalog = null, localization = null) {
     if(book) {
       const entity=schema["@graph"].find(item=>item["@type"]==="Book");
       ensure(entity.inLanguage===book.language&&entity.numberOfPages===book.pages, "Book metadata changed: "+path);
-      ensure(html.includes('href="'+book.amazonUrl+'"'), "Missing purchase link: "+path);
+      ensure(html.includes('href="'+book.amazonUrl+'" data-analytics-event="click_amazon" data-book-id="'+book.slug+'"'), "Missing tracked purchase link: "+path);
       for(const sample of book.freePages||[]) ensure(html.includes("#"+book.slug+"-"+sample.slug+'"'), "Missing printable link: "+path);
     }
     if(route==="") {
@@ -90,6 +94,7 @@ export async function validateWebsite(catalog = null, localization = null) {
       for(const {book:b,sample:s} of samples) {
         const article=[...html.matchAll(/<article class="free-page"[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]).find(a=>a.includes('id="'+b.slug+"-"+s.slug+'"'));
         ensure(article&&article.includes(s.file+'" download=')&&article.includes('width="'+s.width+'" height="'+s.height+'"'), "Missing download: "+path+" "+s.slug);
+        ensure(article.includes('data-analytics-event="download_coloring_page" data-book-id="'+b.slug+'" data-sample-id="'+s.slug+'"'),"Missing tracked download: "+path);
         const png=await readFile(resolve(root,s.file));
         ensure(png.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))&&png.readUInt32BE(16)===s.width&&png.readUInt32BE(20)===s.height,"Wrong PNG dimensions: "+s.file);
       }

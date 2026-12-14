@@ -5,7 +5,11 @@
     "address": null
   },
   "analytics": {
-    "enabled": false
+    "enabled": false,
+    "measurementId": "G-XJERV357RY",
+    "cookieDays": 365,
+    "retentionMonths": 2,
+    "settingsVerified": false
   },
   "reviewed": false,
   "consent": {

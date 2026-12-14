@@ -88,5 +88,11 @@
   "consent.unset": "Keine Auswahl",
   "consent.storageHeading": "Speicherung Ihrer Auswahl",
   "consent.storageText": "Wir speichern Ihre Analyse-Einstellung lokal für 12 Monate (365 Tage), oder bis Sie sie löschen. Bei einer Änderung des Zwecks oder der Richtlinienversion ist eine neue Auswahl erforderlich.",
-  "consent.change": "Einstellungen ändern"
+  "consent.change": "Einstellungen ändern",
+  "privacy.analyticsActive": "Mit Ihrer Einwilligung misst Google Analytics 4 Besuche, Buchansichten, Klicks zum Herunterladen kostenloser Vorlagen und Klicks zu Amazon. Es kann Geräte- und Browserinformationen, ungefähren Standort, Seitenadressen, Verweise und pseudonyme Kennungen verarbeiten. Wir übermitteln keine Namen, Zahlungsdaten oder Kaufbestätigungen. Rechtsgrundlage dieser optionalen Messung ist die Einwilligung. Werbespeicherung und Werbepersonalisierung sind deaktiviert.",
+  "privacy.analyticsCookies": "Analyse-Cookies (Google Analytics): mp_ga unterscheidet Browser, mp_ga_* speichert den Sitzungsstatus. Diese Erstanbieter-Cookies haben eine konfigurierte maximale Laufzeit von 365 Tagen ohne automatische Verlängerung bei Besuchen. Ablehnung oder Widerruf verhindert weitere Messungen und löscht diese Cookies, soweit zugänglich.",
+  "privacy.analyticsTransfers": "Google verarbeitet Analysedaten in unserem Auftrag. Internationale Übermittlungen sind möglich; die geltenden Garantien und vertraglichen Bedingungen sind in den Datenverarbeitungsbedingungen und der Datenschutzerklärung von Google beschrieben.",
+  "privacy.retention": "Aufbewahrung von Nutzer- und Ereignisdaten (Monate):",
+  "privacy.googleTerms": "Datenverarbeitungsbedingungen von Google",
+  "privacy.hostingBasis": "Das Hosting und die Bereitstellung der angeforderten Website beruhen auf unserem berechtigten Interesse an einer sicheren Website. Technische Hosting-Protokolle unterliegen den dokumentierten Aufbewahrungsregeln des Anbieters. Zur Ausübung Ihrer Rechte können Sie den oben genannten Verantwortlichen kontaktieren."
 }

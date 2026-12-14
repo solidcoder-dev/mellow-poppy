@@ -94,6 +94,14 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
       publish();
       scheduleExpiry();
     });
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) {
+        browserStore.read();
+        panel.hidden = Boolean(browserStore.current());
+        publish();
+        scheduleExpiry();
+      }
+    });
     document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
     scheduleExpiry();
   }

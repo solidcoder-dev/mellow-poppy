@@ -13,7 +13,13 @@ const templates = Object.fromEntries(await Promise.all((await readdir(dir)).filt
 const catalog = await loadCatalog();
 const localization = await loadLanguages();
 const privacy = JSON.parse(await readFile(resolve(root, "data/privacy.json"), "utf8"));
-if (privacy.analytics.enabled) throw Error("Analytics integration not yet available");
+if (privacy.analytics.enabled && (!privacy.reviewed || !privacy.analytics.settingsVerified ||
+    !privacy.controller.name?.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(privacy.controller.contactEmail || "") ||
+    !privacy.controller.address?.trim())) throw Error("Complete and review privacy information and GA4 settings before enabling analytics");
+if (!/^G-[A-Z0-9]+$/.test(privacy.analytics.measurementId) ||
+    privacy.analytics.cookieDays !== 365 || ![2,14].includes(privacy.analytics.retentionMonths) ||
+    !Number.isInteger(privacy.consent.version) || privacy.consent.version < 1 ||
+    privacy.consent.days !== 365) throw Error("Invalid privacy configuration");
 const output = generateWebsite(catalog, localization, templates, privacy);
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });

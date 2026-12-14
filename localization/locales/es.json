@@ -88,5 +88,11 @@
   "consent.unset": "Sin elección",
   "consent.storageHeading": "Conservación de tus preferencias",
   "consent.storageText": "Guardamos tu preferencia analítica localmente durante 12 meses (365 días), o hasta que la borres. Si cambia la finalidad o la versión de la política, se solicitará una nueva elección.",
-  "consent.change": "Cambiar tus preferencias"
+  "consent.change": "Cambiar tus preferencias",
+  "privacy.analyticsActive": "Con tu consentimiento, Google Analytics 4 mide visitas, consultas de libros, clics de descarga de láminas gratuitas y clics hacia Amazon. Puede tratar información del dispositivo y navegador, ubicación aproximada, direcciones de páginas, procedencia e identificadores seudónimos. No enviamos nombres, datos de pago ni confirmaciones de compra. La base jurídica de esta medición opcional es el consentimiento. El almacenamiento publicitario y la personalización publicitaria están desactivados.",
+  "privacy.analyticsCookies": "Cookies analíticas (Google Analytics): mp_ga distingue navegadores y mp_ga_* mantiene el estado de sesión. Son cookies propias con una duración máxima configurada de 365 días, sin renovación automática con las visitas. Rechazar o retirar el consentimiento impide la medición posterior y elimina estas cookies cuando son accesibles.",
+  "privacy.analyticsTransfers": "Google trata datos analíticos por nuestra cuenta. Pueden producirse transferencias internacionales; las garantías aplicables y las condiciones contractuales se describen en las condiciones de tratamiento de datos y la política de privacidad de Google.",
+  "privacy.retention": "Conservación de datos a nivel de usuario y evento (meses):",
+  "privacy.googleTerms": "Condiciones de tratamiento de datos de Google",
+  "privacy.hostingBasis": "El alojamiento y la entrega de la web solicitada se basan en nuestro interés legítimo de proporcionar una web segura. Los registros técnicos del alojamiento se someten a la política de conservación documentada del proveedor. Puedes contactar con el responsable indicado arriba para ejercer tus derechos."
 }

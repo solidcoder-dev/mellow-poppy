@@ -1,5 +1,5 @@
 <article class="free-page" id="{{sample.id}}">
           <img src="{{sample.file}}" width="{{sample.width}}" height="{{sample.height}}" alt="{{sample.alt}}" loading="lazy" decoding="async">
           <h3>{{sample.title}}</h3>
-          <a class="action" href="{{sample.file}}" download="{{sample.filename}}">{{actions.download}}</a>
+          <a class="action" href="{{sample.file}}" download="{{sample.filename}}" data-analytics-event="download_coloring_page" data-book-id="{{sample.bookId}}" data-sample-id="{{sample.slug}}">{{actions.download}}</a>
         </article>

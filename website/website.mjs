@@ -42,7 +42,7 @@ export function generateWebsite(catalog, localization, templates, privacy) {
       const product = (b,key) => t("products."+b.slug+"."+key);
       const sampleText = (b,s,key) => t("samples."+b.slug+"."+s.slug+"."+key);
       const bookValues = b => ({"book.slug":b.slug,"book.title":b.title,"book.collection":b.collection,"book.route":relative(b.path),"book.amazonUrl":b.amazonUrl,"book.cover":root+b.cover,...Object.fromEntries(["short","coverAlt","subtitle","story","facts","features"].map(key=>["book."+key,product(b,key)]))});
-      const sampleValues = (b,s) => ({"sample.id":b.slug+"-"+s.slug,"sample.title":sampleText(b,s,"title"),"sample.alt":sampleText(b,s,"alt"),"sample.file":root+s.file,"sample.route":rFree+"#"+b.slug+"-"+s.slug,"sample.filename":"mellow-poppy-"+b.slug+"-"+s.slug+".png","sample.width":s.width,"sample.height":s.height});
+      const sampleValues = (b,s) => ({"sample.id":b.slug+"-"+s.slug,"sample.bookId":b.slug,"sample.slug":s.slug,"sample.title":sampleText(b,s,"title"),"sample.alt":sampleText(b,s,"alt"),"sample.file":root+s.file,"sample.route":rFree+"#"+b.slug+"-"+s.slug,"sample.filename":"mellow-poppy-"+b.slug+"-"+s.slug+".png","sample.width":s.width,"sample.height":s.height});
       let content,title,description,image=first?baseUrl+first.cover:organization.logo,imageAlt=first?product(first,"coverAlt"):"Mellow Poppy",schema;
       const page = {"@type":"WebPage","@id":canonical+"#page",url:canonical,inLanguage:code,isPartOf:{"@id":website["@id"]},publisher:{"@id":organization["@id"]}};
       if (route==="") {
@@ -67,7 +67,11 @@ export function generateWebsite(catalog, localization, templates, privacy) {
         const details=controller?.name && controller?.contactEmail
           ? '<p>'+escape(controller.name)+'</p><p><a href="mailto:'+escape(controller.contactEmail)+'">'+escape(controller.contactEmail)+'</a></p>'+(controller.address?'<p>'+escape(controller.address)+'</p>':"")
           : '<p>'+escape(t("privacy.controllerPending"))+'</p>';
-        content=make("privacy",{"privacy.controllerDetails":details});
+        const enabled=privacy?.analytics?.enabled===true;
+        const analyticsDetails=enabled
+          ? '<p>'+escape(t("privacy.analyticsActive"))+'</p><p>'+escape(t("privacy.analyticsCookies"))+'</p><p>'+escape(t("privacy.retention"))+' '+escape(privacy.analytics.retentionMonths)+'</p><p>'+escape(t("privacy.analyticsTransfers"))+'</p><p><a href="https://privacy.google.com/businesses/processorterms/">'+escape(t("privacy.googleTerms"))+'</a> · <a href="https://policies.google.com/privacy">'+escape(t("privacy.googleLink"))+'</a></p>'
+          : '<p>'+escape(t("privacy.analyticsDisabled"))+'</p>';
+        content=make("privacy",{"privacy.controllerDetails":details,"privacy.analyticsDetails":analyticsDetails,"privacy.hostingBasisDetails":controller?.name&&privacy.reviewed?'<p>'+escape(t("privacy.hostingBasis"))+'</p>':""});
         schema={"@context":"https://schema.org",...page,name:t("privacy.heading"),description};
       } else {
         title=t("about.title"); description=t("about.description");
@@ -78,7 +82,7 @@ export function generateWebsite(catalog, localization, templates, privacy) {
       const alternates=alternatives(route).map(([lang,href])=>'  <link rel="alternate" hreflang="'+escape(lang)+'" href="'+escape(href)+'">').join("\n");
       const detect=code===fallback && route==="";
       const languageAttributes=detect?' data-detect-language="true" data-language-base="'+escape(new URL(baseUrl).pathname)+'" data-languages="'+escape(languages.map(l=>l.code).join(","))+'" data-default-language="'+escape(fallback)+'"':"";
-      const languageScript='  <script type="module" src="'+escape(root+'assets/js/language.mjs?v=2')+'"></script>';
+      const languageScript='  <script type="module" src="'+escape(root+'assets/js/language.mjs?v=3')+'"></script>';
       const languageSelector=make("language-selector",{
         "language.code":code.toUpperCase(),
         "language.name":languages.find(l=>l.code===code).name,
@@ -89,7 +93,10 @@ export function generateWebsite(catalog, localization, templates, privacy) {
         })).join("\n")
       });
       const consentNotice=make("consent",{"consent.enabled":String(Boolean(privacy?.analytics?.enabled)),"consent.version":privacy?.consent?.version??1,"consent.days":privacy?.consent?.days??365});
-      const html=make("layout",{content,consentNotice,languageAttributes,languageScript,languageSelector,schema:JSON.stringify(schema).replaceAll("<","\\u003c"),alternates,"meta.title":title,"meta.description":description,"meta.image":image,"meta.imageAlt":imageAlt,"meta.canonical":canonical});
+      const analyticsScript=privacy?.analytics?.enabled===true
+        ? '  <script type="module" src="'+escape(root+'assets/js/analytics.mjs?v=1')+'" data-ga-id="'+escape(privacy.analytics.measurementId)+'" data-cookie-days="'+escape(privacy.analytics.cookieDays)+'" data-cookie-path="'+escape(new URL(baseUrl).pathname)+'" data-book-id="'+escape(book?.slug||"")+'"></script>'
+        : "";
+      const html=make("layout",{content,consentNotice,analyticsScript,languageAttributes,languageScript,languageSelector,schema:JSON.stringify(schema).replaceAll("<","\\u003c"),alternates,"meta.title":title,"meta.description":description,"meta.image":image,"meta.imageAlt":imageAlt,"meta.canonical":canonical});
       if (/\{\{\{?[\w.-]+\}\}\}?/.test(html)) throw Error("Unresolved template: "+canonical);
       put(prefix(code)+route+"index.html",html);
     }

@@ -10,7 +10,7 @@ Use Node.js 24 LTS from the repository root:
 
 ```sh
 node scripts/build.mjs
-node --test scripts/language.test.mjs
+node --test scripts/*.test.mjs
 python3 -m http.server 8000 --directory dist
 ```
 
@@ -71,3 +71,11 @@ All artwork and brand assets are reserved by Mellow Poppy. Only designated sampl
 - GitHub project Pages serves this site under `/mellow-poppy/`. Search engines only consult robots.txt at the origin root, so the repository's robots.txt is not authoritative for this hosting layout. It becomes authoritative if a dedicated domain points to the site. Until then submit the sitemap directly in Search Console; do not alter another repository's root robots.txt without checking its owner and directives.
 - Keep canonical URLs, sitemap and social metadata aligned if a dedicated domain is connected.
 - Use original approved illustrations for Pinterest posts, linking to the relevant book or free printable page. Do not publish full book interiors.
+
+## Privacy and analytics
+
+The shared legal page and cookie notice use the existing locale files. Privacy preferences are independent of language. Analytics consumes the privacy gate, never the reverse. The notice stays hidden while analytics is disabled; the footer links remain available and the policy describes the disabled state. The consent record expires after 365 days or a policy version change. No Google script is embedded in generated HTML. When enabled, the local GA4 adapter requests the Google tag only after acceptance, scopes its cookies to the site, and uses the Google opt-out flag and removes accessible scoped cookies on withdrawal. Rejection never blocks content.
+
+Analytics is deliberately disabled in `data/privacy.json`. Before enabling it, complete and review the controller identity, address, email, hosting/logging, international transfer safeguards and actual processor terms, and verify GA4 configuration. Disable enhanced measurement (to avoid duplicated/custom events and unwanted collection), Google Signals, advertising integrations, user-provided data and personalized ads. Set user/event retention to the configured value, disable reset-on-new-activity, verify data redaction, Google cookie settings and applicable contracts, and verify actual network behavior in a real browser. Set `reviewed` and `settingsVerified` only after review. The build rejects activation without them and required controller fields. Set `analytics.enabled` to true only in the subsequent activation commit. No consent banner is needed while optional analytics is disabled. Local browser preview of the enabled banner can use a temporary DOM attribute change and reinitialize in a test fixture; do not publish a fake legal identity.
+
+Explicit events: page_view (once after consent), view_book (stable book_id on detail pages), download_coloring_page (click, book_id and sample_id), click_amazon (click, book_id). All include site_language. Clicks do not establish a completed download or purchase. Configure GA4 event-scoped custom dimensions site_language, book_id and sample_id as needed. Verify Realtime and DebugView after activation. Consent and GA tests run in the manual deployment workflow. The local modules contain no runtime framework dependency.

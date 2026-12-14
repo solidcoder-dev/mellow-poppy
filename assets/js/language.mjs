@@ -71,6 +71,9 @@ if (typeof document !== "undefined" && typeof navigator !== "undefined") {
   if (root.dataset.detectLanguage === "true") {
     const config = {base: root.dataset.languageBase, supported: root.dataset.languages.split(","), default: root.dataset.defaultLanguage};
     const destination = preferredDestination(location.href, navigator.languages?.length ? navigator.languages : [navigator.language], config, readPreference());
-    if (destination) location.replace(destination);
+    if (destination) {
+      root.dataset.languageRedirectPending = "true";
+      location.replace(destination);
+    }
   }
 }

@@ -88,5 +88,11 @@
   "consent.unset": "Sem escolha",
   "consent.storageHeading": "Conservação da sua escolha",
   "consent.storageText": "Guardamos a sua preferência de análise localmente durante 12 meses (365 dias), ou até que a apague. Uma alteração da finalidade ou da versão da política exige uma nova escolha.",
-  "consent.change": "Alterar as suas preferências"
+  "consent.change": "Alterar as suas preferências",
+  "privacy.analyticsActive": "Com o seu consentimento, o Google Analytics 4 mede visitas, visualizações de livros, cliques para descarregar páginas gratuitas e cliques para a Amazon. Pode tratar informações do dispositivo e navegador, localização aproximada, endereços de páginas, referências e identificadores pseudónimos. Não enviamos nomes, dados de pagamento nem confirmações de compra. A base jurídica desta medição opcional é o consentimento. O armazenamento e a personalização publicitários estão desativados.",
+  "privacy.analyticsCookies": "Cookies analíticos (Google Analytics): mp_ga distingue navegadores e mp_ga_* mantém o estado da sessão. São cookies próprios com duração máxima configurada de 365 dias, sem renovação automática durante as visitas. Rejeitar ou retirar o consentimento impede novas medições e elimina estes cookies quando acessíveis.",
+  "privacy.analyticsTransfers": "A Google trata dados analíticos por nossa conta. Podem ocorrer transferências internacionais; as garantias aplicáveis e condições contratuais são descritas nas condições de tratamento de dados e na política de privacidade da Google.",
+  "privacy.retention": "Conservação de dados ao nível do utilizador e do evento (meses):",
+  "privacy.googleTerms": "Condições de tratamento de dados da Google",
+  "privacy.hostingBasis": "O alojamento e a disponibilização do site solicitado baseiam-se no nosso interesse legítimo em disponibilizar um site seguro. Os registos técnicos do alojamento seguem a política de conservação documentada do fornecedor. Pode contactar o responsável indicado acima para exercer os seus direitos."
 }
