@@ -1,0 +1,21 @@
+import { readFile, readdir, mkdir, writeFile, rm, cp } from "node:fs/promises";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadCatalog } from "../catalog/catalog.mjs";
+import { loadLanguages } from "../localization/localization.mjs";
+import { generateWebsite } from "../website/website.mjs";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const dist = resolve(root, "dist");
+const dir = resolve(root, "website/templates");
+const templates = Object.fromEntries(await Promise.all((await readdir(dir)).filter(name => name.endsWith(".html")).map(async name => [name.slice(0, -5), await readFile(resolve(dir, name), "utf8")])));
+const output = generateWebsite(await loadCatalog(), await loadLanguages(), templates);
+await rm(dist, { recursive: true, force: true });
+await mkdir(dist, { recursive: true });
+for (const [path, content] of output) {
+  const file = resolve(dist, path);
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, content);
+}
+for (const asset of ["assets", "favicon.svg", "robots.txt", ".nojekyll"]) await cp(resolve(root, asset), resolve(dist, asset), { recursive: true });
+console.log("Generated " + [...output.keys()].filter(path => path.endsWith(".html")).length + " HTML pages in dist/");
