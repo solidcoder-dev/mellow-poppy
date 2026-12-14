@@ -77,8 +77,7 @@ export function generateWebsite(catalog, localization, templates) {
         choices:languages.map(l=>make("language-option",{
           "choice.code":l.code,"choice.name":l.name,
           "choice.href":root+prefix(l.code)+route+(l.code===fallback&&route===""?"?lang="+fallback:"") || "./",
-          "choice.current":l.code===code?' aria-current="true"':"",
-          "choice.check":l.code===code?'<span class="language-check" aria-hidden="true">✓</span>':""
+          "choice.current":l.code===code?' aria-current="true"':""
         })).join("\n")
       });
       const html=make("layout",{content,languageAttributes,languageScript,languageSelector,schema:JSON.stringify(schema).replaceAll("<","\\u003c"),alternates,"meta.title":title,"meta.description":description,"meta.image":image,"meta.imageAlt":imageAlt,"meta.canonical":canonical});
