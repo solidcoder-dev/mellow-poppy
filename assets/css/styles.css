@@ -286,6 +286,10 @@ button:focus-visible {
   text-align: center;
 }
 
+.catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-actions {
+  justify-content: center;
+}
+
 .book-link {
   display: block;
   color: var(--color-body);
@@ -309,24 +313,6 @@ button:focus-visible {
 
 .book-copy h2 + p {
   margin-top: var(--space-1);
-}
-
-.book-cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin-top: var(--space-1);
-  color: var(--color-ink);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.book-link:hover h2,
-.book-link:focus-visible h2 {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 
 .book-actions {
@@ -537,9 +523,6 @@ button:focus-visible {
     flex-basis: 48rem;
     max-width: 48rem;
     text-align: left;
-  }
-
-  .catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-link {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
@@ -548,6 +531,10 @@ button:focus-visible {
 
   .catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-copy {
     margin-top: 0;
+  }
+
+  .catalog > .book:is(:only-child, :nth-child(1 of .book:not([hidden])):nth-last-child(1 of .book:not([hidden]))) .book-actions {
+    justify-content: flex-start;
   }
 
   .detail {

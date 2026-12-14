@@ -42,7 +42,8 @@ for (const book of published) {
   const article = articles.find(item => item.includes(`href="${book.path}"`));
 
   if (!article || !article.includes(`data-collection="${collection}"`) ||
-      !article.includes(`>${title}</h2>`) || !article.includes(`src="${book.cover}"`)) {
+      !article.includes(`>${title}</h2>`) || !article.includes(`src="${book.cover}"`) ||
+      !article.includes(`href="${book.amazonUrl}"`)) {
     errors.push(`Homepage metadata mismatch: ${book.slug}`);
   }
 
