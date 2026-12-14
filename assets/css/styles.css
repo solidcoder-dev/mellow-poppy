@@ -188,6 +188,10 @@ button:focus-visible {
   margin-top: var(--space-3);
 }
 
+.page-intro:has(+ #books) {
+  text-align: center;
+}
+
 .action {
   display: inline-flex;
   align-items: center;
@@ -263,14 +267,20 @@ button:focus-visible {
 
 .catalog {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 18rem));
+  justify-content: center;
   align-items: start;
   gap: var(--space-4);
 }
 
+/* Feature a single visible book, including filtered results. */
+.catalog:not(:has(> .book:not([hidden]) ~ .book:not([hidden]))) {
+  grid-template-columns: minmax(0, 24rem);
+  text-align: center;
+}
+
 .book {
   min-width: 0;
-  max-width: 22rem;
 }
 
 .book-link {
