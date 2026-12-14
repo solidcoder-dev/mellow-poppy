@@ -33,9 +33,9 @@ Template syntax: `{{key}}` inserts escaped text; `{{{key}}}` is reserved for tru
 
 English retains its existing public URLs. Spanish, Portuguese, French and German use `/es/`, `/pt/`, `/fr/`, `/de/`. The URL segments and anchors for each book stay stable across translations.
 
-`assets/js/language.mjs` resolves the browser's ordered language preferences at the generic homepage only. Explicit `?lang=en` keeps English, and explicit supported query values take precedence. Regional variants use their primary language; unsupported languages fall back to English. Deep links and explicitly localized routes are not redirected. Campaign parameters and anchors are preserved. No cookies or local storage are used. A future language selector can reuse the same contract.
+`assets/js/language.mjs` resolves the browser's ordered language preferences at the generic homepage only. Explicit `?lang=en` keeps English, and explicit supported query values take precedence. Regional variants use their primary language; unsupported languages fall back to English. Deep links and explicitly localized routes are not redirected. Campaign parameters and anchors are preserved. The language selector is the final navigation item on every page and uses native disclosure and links. Manual choices are saved in local storage when available and take precedence over browser preferences on the generic homepage. No cookies are used. The selector preserves the corresponding page, query parameters and anchors when JavaScript is available; without JavaScript its links still navigate to the corresponding translated page.
 
-To add a language, register its code in `localization/languages.json`, add a complete locale with the same keys as English, and build. No page-template changes are required.
+To add a language, register its code in `localization/languages.json`, add its native name and a complete locale with the same keys as English, and build. No page-template changes are required.
 
 ## Publish a book
 

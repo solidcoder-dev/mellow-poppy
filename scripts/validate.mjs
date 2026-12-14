@@ -52,6 +52,19 @@ export async function validateWebsite(catalog = null, localization = null) {
       ensure(html.includes('hreflang="'+lang+'" href="'+href+'"'), "Missing alternate: "+path+" "+lang);
       ensure(sitemap.includes('hreflang="'+lang+'" href="'+href+'"'), "Missing sitemap alternate: "+href);
     }
+    const nav = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/)?.[0] || "";
+    const selector = nav.match(/<details class="language-selector"[\s\S]*?<\/details>/)?.[0] || "";
+    const choices = [...selector.matchAll(/<a href="([^"]+)" lang="([^"]+)" data-language-choice="([^"]+)"([^>]*)>/g)];
+    ensure(choices.length===languages.length,"Wrong language option count: "+path);
+    ensure(/<\/details>\s*<\/nav>$/.test(nav.trimEnd()),"Selector must be last in navbar: "+path);
+    for(const l of languages) {
+      const choice=choices.find(m=>m[2]===l.code&&m[3]===l.code);
+      ensure(choice,"Missing language option: "+path+" "+l.code);
+      const target=new URL(decode(choice[1]),canonical);
+      ensure(target.origin+target.pathname===url(l.code,route),"Language switch loses page: "+path+" "+l.code);
+      ensure((choice[4].includes('aria-current="true"'))===(l.code===code),"Wrong selected language: "+path);
+      ensure(l.code!==fallback||route!==""||target.searchParams.get("lang")===fallback,"English entry must be explicit");
+    }
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const book = catalog.find(b=>b.path===route);
     if(book) {
