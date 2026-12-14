@@ -79,7 +79,7 @@
   "privacy.authorityLink": "Spanish Data Protection Agency",
   "consent.preferences": "Cookie preferences",
   "consent.heading": "Analytics cookies",
-  "consent.notice": "If enabled, Google Analytics helps us understand visits and downloads. Analytics is optional. Rejecting does not limit access. You can change your choice at any time.",
+  "consent.notice": "We use Google Analytics to understand how visitors use our website, including visits and download clicks. These cookies are optional. Rejecting does not limit access. You can change your choice at any time.",
   "consent.reject": "Reject",
   "consent.accept": "Accept",
   "consent.current": "Current preference",
@@ -94,5 +94,7 @@
   "privacy.analyticsTransfers": "Google processes analytics data on our behalf. International transfers may occur; the applicable safeguards and contractual terms are described in Google's data processing terms and privacy policy.",
   "privacy.retention": "User-level and event-level data retention (months):",
   "privacy.googleTerms": "Google data processing terms",
-  "privacy.hostingBasis": "Hosting and delivery of the requested website rely on our legitimate interest in providing a secure website. Technical hosting logs are subject to the hosting provider's documented retention policy. You may contact the controller above to exercise your rights."
+  "privacy.hostingBasis": "Hosting and delivery of the requested website rely on our legitimate interest in providing a secure website. Technical hosting logs are subject to the hosting provider's documented retention policy. You may contact the controller above to exercise your rights.",
+  "privacy.retentionPending": "Google Analytics standard properties offer user- and event-level data retention of 2 or 14 months, depending on property settings. Returning activity may renew the retention of user identifiers; aggregated reports are not subject to the same retention limit. Our property settings are pending verification.",
+  "privacy.retentionLink": "Google Analytics data retention"
 }

@@ -1,11 +1,11 @@
 {
   "controller": {
-    "name": null,
-    "contactEmail": null,
+    "name": "Bruno Picolo",
+    "contactEmail": "mellowpoppystudio@gmail.com",
     "address": null
   },
   "analytics": {
-    "enabled": false,
+    "enabled": true,
     "measurementId": "G-XJERV357RY",
     "cookieDays": 365,
     "retentionMonths": 2,

@@ -79,7 +79,7 @@
   "privacy.authorityLink": "Agence espagnole de protection des données",
   "consent.preferences": "Préférences de cookies",
   "consent.heading": "Cookies analytiques",
-  "consent.notice": "Lorsqu’il est activé, Google Analytics nous aide à comprendre les visites et les téléchargements. La mesure d’audience est facultative. Refuser ne limite pas l’accès. Vous pouvez modifier votre choix à tout moment.",
+  "consent.notice": "Nous utilisons Google Analytics pour comprendre comment notre site est utilisé, notamment les visites et les clics de téléchargement. Ces cookies sont facultatifs. Refuser ne limite pas l’accès. Vous pouvez modifier votre choix à tout moment.",
   "consent.reject": "Refuser",
   "consent.accept": "Accepter",
   "consent.current": "Préférence actuelle",
@@ -94,5 +94,7 @@
   "privacy.analyticsTransfers": "Google traite les données analytiques pour notre compte. Des transferts internationaux peuvent avoir lieu ; les garanties applicables et les conditions contractuelles figurent dans les conditions de traitement des données et la politique de confidentialité de Google.",
   "privacy.retention": "Conservation des données au niveau des utilisateurs et des événements (mois) :",
   "privacy.googleTerms": "Conditions de traitement des données de Google",
-  "privacy.hostingBasis": "L’hébergement et la fourniture du site demandé reposent sur notre intérêt légitime à proposer un site sécurisé. Les journaux techniques d’hébergement sont soumis à la politique de conservation documentée du prestataire. Vous pouvez contacter le responsable indiqué ci-dessus pour exercer vos droits."
+  "privacy.hostingBasis": "L’hébergement et la fourniture du site demandé reposent sur notre intérêt légitime à proposer un site sécurisé. Les journaux techniques d’hébergement sont soumis à la politique de conservation documentée du prestataire. Vous pouvez contacter le responsable indiqué ci-dessus pour exercer vos droits.",
+  "privacy.retentionPending": "Les propriétés standard de Google Analytics permettent de conserver les données utilisateur et événement pendant 2 ou 14 mois, selon leur configuration. Une nouvelle activité peut renouveler la conservation des identifiants utilisateur ; les rapports agrégés ne sont pas soumis à la même limite. La configuration de notre propriété reste à vérifier.",
+  "privacy.retentionLink": "Conservation des données de Google Analytics"
 }

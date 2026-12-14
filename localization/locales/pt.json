@@ -79,7 +79,7 @@
   "privacy.authorityLink": "Agência Espanhola de Proteção de Dados",
   "consent.preferences": "Preferências de cookies",
   "consent.heading": "Cookies analíticos",
-  "consent.notice": "Se estiver ativo, o Google Analytics ajuda-nos a conhecer as visitas e os downloads. A análise é opcional. Rejeitar não limita o acesso. Pode alterar a sua escolha a qualquer momento.",
+  "consent.notice": "Utilizamos o Google Analytics para compreender como o nosso site é utilizado, incluindo visitas e cliques para descarregar páginas. Estes cookies são opcionais. Rejeitar não limita o acesso. Pode alterar a sua escolha a qualquer momento.",
   "consent.reject": "Rejeitar",
   "consent.accept": "Aceitar",
   "consent.current": "Preferência atual",
@@ -94,5 +94,7 @@
   "privacy.analyticsTransfers": "A Google trata dados analíticos por nossa conta. Podem ocorrer transferências internacionais; as garantias aplicáveis e condições contratuais são descritas nas condições de tratamento de dados e na política de privacidade da Google.",
   "privacy.retention": "Conservação de dados ao nível do utilizador e do evento (meses):",
   "privacy.googleTerms": "Condições de tratamento de dados da Google",
-  "privacy.hostingBasis": "O alojamento e a disponibilização do site solicitado baseiam-se no nosso interesse legítimo em disponibilizar um site seguro. Os registos técnicos do alojamento seguem a política de conservação documentada do fornecedor. Pode contactar o responsável indicado acima para exercer os seus direitos."
+  "privacy.hostingBasis": "O alojamento e a disponibilização do site solicitado baseiam-se no nosso interesse legítimo em disponibilizar um site seguro. Os registos técnicos do alojamento seguem a política de conservação documentada do fornecedor. Pode contactar o responsável indicado acima para exercer os seus direitos.",
+  "privacy.retentionPending": "As propriedades padrão do Google Analytics permitem conservar os dados de utilizador e evento durante 2 ou 14 meses, consoante a configuração. A atividade posterior pode renovar a conservação dos identificadores de utilizador; os relatórios agregados não estão sujeitos ao mesmo limite. A configuração da nossa propriedade está por verificar.",
+  "privacy.retentionLink": "Conservação de dados do Google Analytics"
 }

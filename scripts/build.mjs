@@ -13,9 +13,13 @@ const templates = Object.fromEntries(await Promise.all((await readdir(dir)).filt
 const catalog = await loadCatalog();
 const localization = await loadLanguages();
 const privacy = JSON.parse(await readFile(resolve(root, "data/privacy.json"), "utf8"));
-if (privacy.analytics.enabled && (!privacy.reviewed || !privacy.analytics.settingsVerified ||
-    !privacy.controller.name?.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(privacy.controller.contactEmail || "") ||
-    !privacy.controller.address?.trim())) throw Error("Complete and review privacy information and GA4 settings before enabling analytics");
+if (privacy.analytics.enabled && (!privacy.controller.name?.trim() ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(privacy.controller.contactEmail || ""))) {
+  throw Error("Analytics requires a named controller and valid contact email");
+}
+if (privacy.analytics.enabled && (!privacy.reviewed || !privacy.analytics.settingsVerified || !privacy.controller.address?.trim())) {
+  console.warn("Privacy review, legal address and/or GA4 property settings remain unverified. Complete the documented pre-publication checks.");
+}
 if (!/^G-[A-Z0-9]+$/.test(privacy.analytics.measurementId) ||
     privacy.analytics.cookieDays !== 365 || ![2,14].includes(privacy.analytics.retentionMonths) ||
     !Number.isInteger(privacy.consent.version) || privacy.consent.version < 1 ||

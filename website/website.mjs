@@ -68,10 +68,13 @@ export function generateWebsite(catalog, localization, templates, privacy) {
           ? '<p>'+escape(controller.name)+'</p><p><a href="mailto:'+escape(controller.contactEmail)+'">'+escape(controller.contactEmail)+'</a></p>'+(controller.address?'<p>'+escape(controller.address)+'</p>':"")
           : '<p>'+escape(t("privacy.controllerPending"))+'</p>';
         const enabled=privacy?.analytics?.enabled===true;
+        const retentionDetails=privacy?.analytics?.settingsVerified
+          ? '<p>'+escape(t("privacy.retention"))+' '+escape(privacy.analytics.retentionMonths)+'</p>'
+          : '<p>'+escape(t("privacy.retentionPending"))+'</p><p><a href="https://support.google.com/analytics/answer/7667196">'+escape(t("privacy.retentionLink"))+'</a></p>';
         const analyticsDetails=enabled
-          ? '<p>'+escape(t("privacy.analyticsActive"))+'</p><p>'+escape(t("privacy.analyticsCookies"))+'</p><p>'+escape(t("privacy.retention"))+' '+escape(privacy.analytics.retentionMonths)+'</p><p>'+escape(t("privacy.analyticsTransfers"))+'</p><p><a href="https://privacy.google.com/businesses/processorterms/">'+escape(t("privacy.googleTerms"))+'</a> · <a href="https://policies.google.com/privacy">'+escape(t("privacy.googleLink"))+'</a></p>'
+          ? '<p>'+escape(t("privacy.analyticsActive"))+'</p><p>'+escape(t("privacy.analyticsCookies"))+'</p>'+retentionDetails+'<p>'+escape(t("privacy.analyticsTransfers"))+'</p><p><a href="https://privacy.google.com/businesses/processorterms/">'+escape(t("privacy.googleTerms"))+'</a> · <a href="https://policies.google.com/privacy">'+escape(t("privacy.googleLink"))+'</a></p>'
           : '<p>'+escape(t("privacy.analyticsDisabled"))+'</p>';
-        content=make("privacy",{"privacy.controllerDetails":details,"privacy.analyticsDetails":analyticsDetails,"privacy.hostingBasisDetails":controller?.name&&privacy.reviewed?'<p>'+escape(t("privacy.hostingBasis"))+'</p>':""});
+        content=make("privacy",{"privacy.controllerDetails":details,"privacy.analyticsDetails":analyticsDetails,"privacy.hostingBasisDetails":controller?.name?'<p>'+escape(t("privacy.hostingBasis"))+'</p>':""});
         schema={"@context":"https://schema.org",...page,name:t("privacy.heading"),description};
       } else {
         title=t("about.title"); description=t("about.description");
@@ -94,7 +97,7 @@ export function generateWebsite(catalog, localization, templates, privacy) {
       });
       const consentNotice=make("consent",{"consent.enabled":String(Boolean(privacy?.analytics?.enabled)),"consent.version":privacy?.consent?.version??1,"consent.days":privacy?.consent?.days??365});
       const analyticsScript=privacy?.analytics?.enabled===true
-        ? '  <script type="module" src="'+escape(root+'assets/js/analytics.mjs?v=1')+'" data-ga-id="'+escape(privacy.analytics.measurementId)+'" data-cookie-days="'+escape(privacy.analytics.cookieDays)+'" data-cookie-path="'+escape(new URL(baseUrl).pathname)+'" data-book-id="'+escape(book?.slug||"")+'"></script>'
+        ? '  <script type="module" src="'+escape(root+'assets/js/analytics.mjs?v=2')+'" data-ga-id="'+escape(privacy.analytics.measurementId)+'" data-cookie-days="'+escape(privacy.analytics.cookieDays)+'" data-cookie-path="'+escape(new URL(baseUrl).pathname)+'" data-book-id="'+escape(book?.slug||"")+'"></script>'
         : "";
       const html=make("layout",{content,consentNotice,analyticsScript,languageAttributes,languageScript,languageSelector,schema:JSON.stringify(schema).replaceAll("<","\\u003c"),alternates,"meta.title":title,"meta.description":description,"meta.image":image,"meta.imageAlt":imageAlt,"meta.canonical":canonical});
       if (/\{\{\{?[\w.-]+\}\}\}?/.test(html)) throw Error("Unresolved template: "+canonical);

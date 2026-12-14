@@ -79,7 +79,7 @@
   "privacy.authorityLink": "Spanische Datenschutzbehörde",
   "consent.preferences": "Cookie-Einstellungen",
   "consent.heading": "Analyse-Cookies",
-  "consent.notice": "Wenn Google Analytics aktiviert ist, hilft es uns, Besuche und Downloads zu verstehen. Die Analyse ist optional. Eine Ablehnung schränkt den Zugang nicht ein. Sie können Ihre Auswahl jederzeit ändern.",
+  "consent.notice": "Wir verwenden Google Analytics, um die Nutzung unserer Website einschließlich Besuchen und Download-Klicks zu verstehen. Diese Cookies sind optional. Eine Ablehnung schränkt den Zugang nicht ein. Sie können Ihre Auswahl jederzeit ändern.",
   "consent.reject": "Ablehnen",
   "consent.accept": "Akzeptieren",
   "consent.current": "Aktuelle Auswahl",
@@ -94,5 +94,7 @@
   "privacy.analyticsTransfers": "Google verarbeitet Analysedaten in unserem Auftrag. Internationale Übermittlungen sind möglich; die geltenden Garantien und vertraglichen Bedingungen sind in den Datenverarbeitungsbedingungen und der Datenschutzerklärung von Google beschrieben.",
   "privacy.retention": "Aufbewahrung von Nutzer- und Ereignisdaten (Monate):",
   "privacy.googleTerms": "Datenverarbeitungsbedingungen von Google",
-  "privacy.hostingBasis": "Das Hosting und die Bereitstellung der angeforderten Website beruhen auf unserem berechtigten Interesse an einer sicheren Website. Technische Hosting-Protokolle unterliegen den dokumentierten Aufbewahrungsregeln des Anbieters. Zur Ausübung Ihrer Rechte können Sie den oben genannten Verantwortlichen kontaktieren."
+  "privacy.hostingBasis": "Das Hosting und die Bereitstellung der angeforderten Website beruhen auf unserem berechtigten Interesse an einer sicheren Website. Technische Hosting-Protokolle unterliegen den dokumentierten Aufbewahrungsregeln des Anbieters. Zur Ausübung Ihrer Rechte können Sie den oben genannten Verantwortlichen kontaktieren.",
+  "privacy.retentionPending": "Google Analytics-Standard-Properties ermöglichen je nach Einstellung eine Aufbewahrung von Nutzer- und Ereignisdaten für 2 oder 14 Monate. Erneute Aktivität kann die Aufbewahrung von Nutzerkennungen verlängern; für aggregierte Berichte gilt nicht dieselbe Frist. Die Einstellungen unserer Property müssen noch überprüft werden.",
+  "privacy.retentionLink": "Datenaufbewahrung bei Google Analytics"
 }

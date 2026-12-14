@@ -31,7 +31,7 @@ export function analyticsCookieNames(cookieHeader) {
     .filter(name=>/^mp_ga(?:_[A-Za-z0-9_]+)?$/.test(name));
 }
 
-function browserAdapter({id, cookieDays, cookiePath}) {
+function browserAdapter({id, cookieDays, cookiePath, page}) {
   const disableKey = "ga-disable-"+id;
   let initialized = false;
   let script;
@@ -51,7 +51,7 @@ function browserAdapter({id, cookieDays, cookiePath}) {
     });
     window.gtag("js",new Date());
     window.gtag("config",id,{
-      send_page_view:false,allow_google_signals:false,
+      ...page,send_page_view:false,allow_google_signals:false,
       allow_ad_personalization_signals:false,
       cookie_prefix:"mp",cookie_domain:"none",cookie_path:cookiePath,
       cookie_expires:cookieDays*86400,cookie_update:false
@@ -87,10 +87,11 @@ if (typeof document !== "undefined" && typeof window !== "undefined") {
     // Keep arbitrary query strings and fragments out of explicit event parameters.
     let referrer="";
     try { if(document.referrer) referrer=new URL(document.referrer).origin+"/"; } catch {}
+    const page={page_location:canonical,page_title:document.title,page_referrer:referrer};
     const tracker=createTracker({
       allowed:analyticsAllowed,
-      ...browserAdapter({id,cookieDays:Number(tag.dataset.cookieDays),cookiePath:tag.dataset.cookiePath}),
-      page:{page_location:canonical,page_title:document.title,page_referrer:referrer},
+      ...browserAdapter({id,cookieDays:Number(tag.dataset.cookieDays),cookiePath:tag.dataset.cookiePath,page}),
+      page,
       bookId:tag.dataset.bookId
     });
     window.addEventListener("mellow-poppy:consent-change",tracker.sync);

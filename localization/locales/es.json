@@ -79,7 +79,7 @@
   "privacy.authorityLink": "Agencia Española de Protección de Datos",
   "consent.preferences": "Preferencias de cookies",
   "consent.heading": "Cookies analíticas",
-  "consent.notice": "Si está activado, Google Analytics nos ayuda a conocer las visitas y descargas. La analítica es opcional. Rechazar no limita el acceso. Puedes cambiar tu elección en cualquier momento.",
+  "consent.notice": "Utilizamos Google Analytics para entender cómo se utiliza nuestra web, incluidas las visitas y los clics de descarga. Estas cookies son opcionales. Rechazar no limita el acceso. Puedes cambiar tu elección en cualquier momento.",
   "consent.reject": "Rechazar",
   "consent.accept": "Aceptar",
   "consent.current": "Preferencia actual",
@@ -94,5 +94,7 @@
   "privacy.analyticsTransfers": "Google trata datos analíticos por nuestra cuenta. Pueden producirse transferencias internacionales; las garantías aplicables y las condiciones contractuales se describen en las condiciones de tratamiento de datos y la política de privacidad de Google.",
   "privacy.retention": "Conservación de datos a nivel de usuario y evento (meses):",
   "privacy.googleTerms": "Condiciones de tratamiento de datos de Google",
-  "privacy.hostingBasis": "El alojamiento y la entrega de la web solicitada se basan en nuestro interés legítimo de proporcionar una web segura. Los registros técnicos del alojamiento se someten a la política de conservación documentada del proveedor. Puedes contactar con el responsable indicado arriba para ejercer tus derechos."
+  "privacy.hostingBasis": "El alojamiento y la entrega de la web solicitada se basan en nuestro interés legítimo de proporcionar una web segura. Los registros técnicos del alojamiento se someten a la política de conservación documentada del proveedor. Puedes contactar con el responsable indicado arriba para ejercer tus derechos.",
+  "privacy.retentionPending": "Las propiedades estándar de Google Analytics permiten conservar los datos de usuario y evento durante 2 o 14 meses, según la configuración. La actividad posterior puede renovar la conservación de los identificadores de usuario; los informes agregados no están sujetos al mismo límite. Está pendiente verificar la configuración de nuestra propiedad.",
+  "privacy.retentionLink": "Conservación de datos de Google Analytics"
 }
