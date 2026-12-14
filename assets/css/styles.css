@@ -158,13 +158,20 @@ button:focus-visible {
   text-decoration: none;
 }
 
-.nav a:hover {
+.nav a:hover,
+.nav a:focus-visible,
+.nav a[aria-current] {
   text-decoration: underline;
+  text-underline-offset: 0.35em;
 }
 
 .hero {
   max-width: 46rem;
-  padding-block: var(--space-4);
+  padding-block: var(--space-3) var(--space-2);
+}
+
+.hero + .section {
+  margin-top: var(--space-3);
 }
 
 .hero p,
@@ -210,7 +217,22 @@ button:focus-visible {
 }
 
 .collection {
-  font-weight: 600;
+  width: fit-content;
+  font-weight: 400;
+  color: var(--color-body);
+  background: linear-gradient(transparent 65%, var(--collection-accent, transparent) 65%);
+}
+
+.collection[data-line="Soft & Simple"] {
+  --collection-accent: var(--color-simple);
+}
+
+.collection[data-line="Little Joys"] {
+  --collection-accent: var(--color-joy);
+}
+
+.collection[data-line="Dreamy Days"] {
+  --collection-accent: var(--color-dreamy);
 }
 
 .filters {
@@ -273,7 +295,8 @@ button:focus-visible {
   margin-top: var(--space-1);
 }
 
-.book-link:hover h3 {
+.book-link:hover h3,
+.book-link:focus-visible h3 {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -371,7 +394,7 @@ button:focus-visible {
 }
 
 .site-footer {
-  padding-block: var(--space-4) var(--space-5);
+  padding-block: var(--space-3) var(--space-4);
 }
 
 .site-footer p {
